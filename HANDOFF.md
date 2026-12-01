@@ -51,7 +51,7 @@ The **live site is canonical.** An earlier "SEO content doc" was provided that *
 
 **Proof points:** Herriman High School — reported suicidal ideation dropped **155 → 5** after the **Level Up** curriculum; community lost 7 students to suicide in 2017; 91% of ideation traced to relationship breakdown.
 
-**Non-profit:** Social Health Initiative (SHi), 501(c)(3), https://www.socialhealthinitiative.org — every donated dollar goes here.
+**Company:** Social Health Systems is for-profit. Do not mention or link any separate nonprofit, and do not put a nonprofit email in the footer. Use the contact page.
 
 **Tagline:** "Connection Is Infrastructure™".
 
