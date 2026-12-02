@@ -44,7 +44,6 @@
     "url": "https://socialhealthsystems.com/",
     "logo": "https://socialhealthsystems.com/favicon.svg",
     "description": "Social Health Systems is a social health consultancy and behavioral change management system that helps businesses operationalize trust, communication, and psychological safety through trainable, observable, measurable behaviors.",
-    "foundingDate": "2011",
     "founder": {
       "@type": "Person",
       "name": "David Kozlowski",
@@ -3008,10 +3007,64 @@ a { color: inherit; text-decoration: none; }
 .closing-founder { max-width: 780px; margin-bottom: 64px; }
 .closing-founder .founder-lede { margin-bottom: 0 !important; }
 .closing-contact { margin-top: 40px; }
-#how, #why, #diagnostic, #vision, #cta { scroll-margin-top: 92px; }
+.founder-intro {
+  padding: 56px var(--gutter);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.founder-intro-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 160px minmax(0, 680px);
+  gap: 36px;
+  align-items: center;
+}
+.founder-intro-photo {
+  width: 160px;
+  height: 160px;
+  max-width: 160px;
+  max-height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+.founder-intro h2 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 10px 0 8px;
+  color: var(--ink);
+}
+.founder-intro-role {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--green-text);
+  margin-bottom: 14px;
+}
+.founder-intro p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 62ch;
+  margin-bottom: 16px;
+}
+.founder-intro-link {
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--green);
+}
+.founder-intro-link:hover { color: var(--ink); }
+#how, #why, #diagnostic, #vision, #cta, #founder { scroll-margin-top: 92px; }
 @media (max-width: 640px) {
   .hero { min-height: auto; }
   .closing-founder { margin-bottom: 40px; }
+  .founder-intro { padding: 40px var(--gutter); }
+  .founder-intro-inner { grid-template-columns: 1fr; gap: 20px; }
 }
 </style>
 <link rel="stylesheet" href="site.css">
@@ -3245,7 +3298,7 @@ a { color: inherit; text-decoration: none; }
 <section class="hero">
   <div class="hero-inner">
     <div>
-      <div class="eyebrow">Social health for business / In development since 2011</div>
+      <div class="eyebrow">SOCIAL HEALTH FOR BUSINESS / LEADERSHIP · BEHAVIOR · EXECUTION</div>
       <h1 class="hero-title">The behavioral layer <em>your change program is missing.</em></h1>
       <p class="hero-sub">Social Health Systems sits on top of the leadership and change work you already run. It does not replace that work. It turns it into daily behavior, in the conversations where change usually stalls.</p>
       <div class="hero-actions">
@@ -3258,7 +3311,7 @@ a { color: inherit; text-decoration: none; }
 
 <section class="trustbar">
   <div class="trustbar-inner">
-    <span class="trustbar-label">Featured On</span>
+    <span class="trustbar-label">Media &amp; Speaking</span>
     <div class="trustbar-items">
       <a href="https://kutv.com/news/local/new-social-health-class-at-herriman-high-may-expand-to-schools-across-utah" target="_blank" rel="noopener" class="trustbar-item">
         <svg class="trustbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M8 2v4M16 2v4"/></svg>
@@ -3272,6 +3325,19 @@ a { color: inherit; text-decoration: none; }
         <svg class="trustbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 6a6 6 0 0 0-6 6M12 6a6 6 0 0 1 6 6M12 18a6 6 0 0 0 6-6M12 18a6 6 0 0 1-6-6"/></svg>
         OG Therapy Podcast
       </a>
+    </div>
+  </div>
+</section>
+
+<section class="founder-intro" id="founder">
+  <div class="founder-intro-inner">
+    <img class="founder-intro-photo" src="images/team/team-david-kozlowski.jpg" alt="David Kozlowski, Founder and CEO" width="160" height="160">
+    <div>
+      <div class="section-eyebrow">Meet our founder</div>
+      <h2>David Kozlowski</h2>
+      <p class="founder-intro-role">Founder &amp; CEO · TEDx Speaker · Author</p>
+      <p>David brings experience in mental health, crisis intervention and education to one of the most pressing challenges in business: turning leadership principles into everyday human behavior.</p>
+      <a class="founder-intro-link" href="speaking.html">Meet David Kozlowski →</a>
     </div>
   </div>
 </section>
@@ -3360,11 +3426,6 @@ a { color: inherit; text-decoration: none; }
 
 <section class="diagnostic" id="diagnostic">
   <div class="diag-inner">
-    <div class="closing-founder reveal">
-      <div class="section-eyebrow">David Kozlowski</div>
-      <p class="founder-lede">David Kozlowski is the founder and CEO of Social Health Systems and the architect of the Social Health framework: a behavioral layer that turns connection, trust, and communication into practical, repeatable behaviors organizations can use with the leadership and change work they already run. A licensed marriage and family therapist and a TEDx speaker, he is the author of Youth of the Nation and host of the OG Therapy podcast.</p>
-    </div>
-
     <div class="diag-head">
       <div class="reveal">
         <div class="section-eyebrow">Diagnostic</div>
@@ -3526,7 +3587,8 @@ const scNum = document.getElementById('scNum');
 const scLabel = document.getElementById('scLabel');
 const sectionLabels = {
   'hero': 'Hero',
-  'trustbar': 'Featured On',
+  'trustbar': 'Media & Speaking',
+  'founder-intro': 'Meet the Founder',
   'route': 'Where to Start',
   'statband': 'Why it matters',
   'reframe': 'The Operating System',

@@ -101,6 +101,59 @@ h1, h2, h3 { font-family: var(--f-display); }
   font-weight: 500;
   line-height: 1.45;
 }
+.watch-btn {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 22px;
+  min-height: 44px;
+  padding: 12px 18px;
+  border-radius: 4px;
+  background: #0f172a;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+}
+.watch-btn:hover { background: var(--green-text); color: #ffffff; }
+.talk-embed {
+  margin-top: 40px;
+  max-width: 800px;
+  scroll-margin-top: 88px;
+}
+.talk-embed > p {
+  max-width: 42rem;
+  font-size: 17.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  margin: 0 0 16px;
+}
+.talk-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0f172a;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.talk-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.talk-embed figcaption {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.talk-embed figcaption a {
+  color: var(--green-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-color: rgba(63, 98, 18, 0.65);
+}
+.talk-embed figcaption a:hover { color: var(--ink); }
 .speaker-body {
   max-width: var(--max);
   margin: 0 auto;
@@ -271,6 +324,7 @@ h1, h2, h3 { font-family: var(--f-display); }
       <div class="page-eyebrow">David Kozlowski</div>
       <h1 class="page-title">David Kozlowski</h1>
       <p class="page-sub">Founder &amp; CEO | TEDx Speaker | Author | Social Health Educator</p>
+      <a class="watch-btn" href="#tedx-talk">Watch David speak</a>
     </div>
   </header>
 
@@ -282,6 +336,14 @@ h1, h2, h3 { font-family: var(--f-display); }
       <p>David is a TEDx speaker, author of Youth of the Nation, and host of the OG Therapy podcast.</p>
       <blockquote class="pull">His message is simple: technology, strategy and leadership systems are only as effective as the people responsible for carrying them out.</blockquote>
     </div>
+
+    <figure class="talk-embed" id="tedx-talk">
+      <p>David's TEDx talk demonstrates the relationship-building principles behind his work. Originally developed through his experience with families and young people, these principles now form the foundation of Social Health Systems' approach to workplace communication, leadership and organizational change.</p>
+      <div class="talk-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/uzhmBDrB8E4" title="David Kozlowski at TEDxSaltLakeCity" loading="lazy" allowfullscreen></iframe>
+      </div>
+      <figcaption><a href="https://www.ted.com/talks/david_kozlowski_be_a_better_parent_by_partnering_with_your_teen" target="_blank" rel="noopener">Be a better parent by partnering with your teen</a></figcaption>
+    </figure>
 
     <section class="speaker-section" aria-labelledby="talks-heading">
       <h2 id="talks-heading">Signature talks</h2>
