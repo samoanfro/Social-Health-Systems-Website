@@ -81,6 +81,24 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 #bio-dialog-body { white-space: pre-wrap; }
 </style>
 <link rel="stylesheet" href="site.css">
+<style>
+.team-card .avatar,
+.bio-dialog .avatar {
+  width: 152px;
+  height: 152px;
+  max-width: 152px;
+  max-height: 152px;
+  font-size: 40px;
+  flex: 0 0 auto;
+}
+.avatar-photo {
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.bio-photo { margin: 0 0 16px; clear: both; }
+.bio-photo[hidden] { display: none; }
+</style>
 <meta property="og:image" content="https://socialhealthsystems.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -113,7 +131,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   <div class="page-hero-inner">
     <div class="page-eyebrow">Team</div>
     <h1 class="page-title">The people leading Social Health Systems.</h1>
-    <p class="page-sub">Photos are not published yet. Each card opens the full biography.</p>
+    <p class="page-sub">Each card opens the full biography.</p>
   </div>
 </section>
 
@@ -123,6 +141,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 
 <dialog class="bio-dialog" id="bio-dialog" aria-labelledby="bio-dialog-title">
   <button type="button" class="bio-close" id="bio-close">Close</button>
+  <div class="bio-photo" id="bio-dialog-photo" hidden></div>
   <h2 id="bio-dialog-title"></h2>
   <p class="bio-kicker" id="bio-dialog-role"></p>
   <p id="bio-dialog-body"></p>
@@ -139,6 +158,8 @@ var TEAM = [
     name: "David Kozlowski",
     title: "Chief Executive Officer and Founder",
     initials: "DK",
+    photo: "images/team/team-david-kozlowski.jpg",
+    alt: "David Kozlowski, Founder and CEO",
     oneLiner: "David Kozlowski, founder and CEO of Social Health Systems, is a licensed marriage and family therapist, TEDx speaker and creator of the Social Health framework.",
     bio: "David Kozlowski is the founder and CEO of Social Health Systems and the architect of the first Social Health system, a framework that turns connection, trust, and communication into practical, repeatable behaviors. Through speaking, training, and certification, David helps organizations build what he calls relational infrastructure. It's a change management process that doesn't just shift culture. It changes how people see and build the relationships that hold a culture together.\n\nDavid's work began in mental health, helping young people and families through crisis. He turned what he learned into a nonprofit model for teenagers, then built the first Social Health curriculum for schools, piloted at Herriman High School in Utah, and later brought the framework into the workplace. Today Social Health Systems works with organizations across industries to strengthen the relationships that drive performance, retention, and trust.\n\nDavid is a TEDx speaker, the author of Youth of the Nation, and the host of the OG Therapy podcast."
   },
@@ -146,6 +167,7 @@ var TEAM = [
     name: "Larry Tietjen",
     title: "Chief Revenue Officer",
     initials: "LT",
+    photo: "images/team/team-larry-tietjen.jpg",
     oneLiner: "Larry Tietjen, Chief Revenue Officer, brings more than three decades of enterprise sales, consulting and technology leadership to Social Health Systems.",
     bio: "Larry Tietjen is Chief Revenue Officer of Social Health Systems, where he leads sales, revenue growth, strategic partnerships and delivery. He is a senior enterprise executive with more than three decades of experience in consulting, technology, revenue growth and large-scale organizational transformation. Larry began his career at PricewaterhouseCoopers, where he led 12 global SAP implementations across the United States, Europe and Asia, and later held senior sales and market leadership roles at SAP America, Salesforce and Oracle, including National Vice President of Sales at SAP and Financial Services Lead for the Western United States at Oracle. At Social Health Systems he applies that enterprise experience to position Social Health as a credible, scalable solution for complex organizations and works with partners to bring the framework into leadership and workforce programs. He is based in the Dallas-Fort Worth area."
   },
@@ -160,6 +182,7 @@ var TEAM = [
     name: "Tanya Hallman",
     title: "Vice President, Marketing and Sales",
     initials: "TH",
+    photo: "images/team/team-tanya-hallman.jpg",
     oneLiner: "Tanya Hallman, Vice President of Marketing and Sales, brings more than 14 years of enterprise software sales and channel marketing experience.",
     bio: "Tanya Hallman is Vice President, Marketing and Sales at Social Health Systems. She brings more than 14 years of enterprise software sales and channel marketing experience, with a track record of closing large accounts, building lasting relationships with customers and partners, and supporting the adoption of new products and services. Her core strengths include new business development, customer relationship management, product marketing and digital transformation. Tanya holds an MA in Industrial/Organizational Psychology and an MBA from the University of Houston, a mix of people-focused training and sales leadership that supports Social Health Systems' mission of building healthier, more connected organizations."
   }
@@ -169,22 +192,61 @@ var grid = document.getElementById("team-grid");
 var dialog = document.getElementById("bio-dialog");
 var lastFocus = null;
 
+function makeAvatar(person) {
+  if (person.photo) {
+    var img = document.createElement("img");
+    img.className = "avatar avatar-photo";
+    img.src = person.photo;
+    img.alt = person.alt || (person.name + ", " + person.title);
+    img.width = 152;
+    img.height = 152;
+    img.loading = "lazy";
+    return img;
+  }
+  var mark = document.createElement("div");
+  mark.className = "avatar";
+  mark.setAttribute("aria-hidden", "true");
+  mark.textContent = person.initials;
+  return mark;
+}
+
+var photoHost = document.getElementById("bio-dialog-photo");
+
 TEAM.forEach(function (person, index) {
   var card = document.createElement("article");
   card.className = "team-card";
-  card.innerHTML =
-    '<div class="avatar" aria-hidden="true">' + person.initials + "</div>" +
-    "<h2>" + person.name + "</h2>" +
-    '<p class="team-role">' + person.title + "</p>" +
-    '<p class="team-line">' + person.oneLiner + "</p>" +
-    '<button type="button" class="bio-open" aria-haspopup="dialog">Read full bio</button>';
-  card.querySelector("button").addEventListener("click", function () {
+  card.appendChild(makeAvatar(person));
+  var name = document.createElement("h2");
+  name.textContent = person.name;
+  var role = document.createElement("p");
+  role.className = "team-role";
+  role.textContent = person.title;
+  var line = document.createElement("p");
+  line.className = "team-line";
+  line.textContent = person.oneLiner;
+  var button = document.createElement("button");
+  button.type = "button";
+  button.className = "bio-open";
+  button.setAttribute("aria-haspopup", "dialog");
+  button.textContent = "Read full bio";
+  button.addEventListener("click", function () {
     lastFocus = this;
     document.getElementById("bio-dialog-title").textContent = person.name;
     document.getElementById("bio-dialog-role").textContent = person.title;
     document.getElementById("bio-dialog-body").textContent = person.bio;
+    photoHost.replaceChildren();
+    if (person.photo) {
+      photoHost.hidden = false;
+      photoHost.appendChild(makeAvatar(person));
+    } else {
+      photoHost.hidden = true;
+    }
     dialog.showModal();
   });
+  card.appendChild(name);
+  card.appendChild(role);
+  card.appendChild(line);
+  card.appendChild(button);
   grid.appendChild(card);
 });
 
