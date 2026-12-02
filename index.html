@@ -104,14 +104,6 @@
           "@type": "Answer",
           "text": "SHa (Social Health Accreditation) is Social Health Systems' tiered credential for organizations. Three tiers — White (Spark), Purple (Root), and Black (Legacy) — describe the depth of Social Health practice. It is earned through demonstrated behavioral practice, not course completion."
         }
-      },
-      {
-        "@type": "Question",
-        "name": "What results has Social Health Systems achieved?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Social Health Systems reports that at Herriman High School in Utah, surveyed suicidal-ideation responses fell from 155 to 5 after the Level Up curriculum. The company describes the work as a framework for businesses, healthcare, schools, and communities."
-        }
       }
     ]
   }
@@ -2997,6 +2989,30 @@ a { color: inherit; text-decoration: none; }
   .research-proof-grid { grid-template-columns: 1fr; }
 }
 
+
+/* Condensed homepage */
+.hero { min-height: auto; }
+.hero-inner { grid-template-columns: minmax(0, 860px); }
+.why-single { grid-template-columns: minmax(0, 680px); }
+.why-cite {
+  max-width: 720px;
+  margin-top: 28px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.why-cite .fn-num { margin-right: 8px; }
+.why-cite em { font-family: var(--f-serif); font-style: italic; color: var(--ink); }
+.why-cite a { color: var(--green); font-weight: 600; }
+.how-head .reframe-body { max-width: 760px; margin-bottom: 36px; }
+.closing-founder { max-width: 780px; margin-bottom: 64px; }
+.closing-founder .founder-lede { margin-bottom: 0 !important; }
+.closing-contact { margin-top: 40px; }
+#how, #why, #diagnostic, #vision, #cta { scroll-margin-top: 92px; }
+@media (max-width: 640px) {
+  .hero { min-height: auto; }
+  .closing-founder { margin-bottom: 40px; }
+}
 </style>
 <link rel="stylesheet" href="site.css">
 </head>
@@ -3237,28 +3253,6 @@ a { color: inherit; text-decoration: none; }
         <a href="enterprise.html" class="btn btn-ghost">Explore Social Health for Business</a>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="hero-card">
-        <div class="hero-card-tag">FROM THE FOUNDER</div>
-                <div class="hero-byline">
-          <div class="founder-portrait-sm" data-photo="david-headshot">
-          <img src="data:image/jpeg;base64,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" alt="David Kozlowski, Founder of Social Health Systems" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;border-radius:50%;">
-        </div>
-          <div class="hero-byline-text">
-            <div class="founder-name">David Kozlowski</div>
-        <div class="founder-title">Founder, Social Health Systems<br>Licensed Marriage &amp; Family Therapist</div>
-          </div>
-        </div>
-        <blockquote class="founder-quote">
-          "I cut my teeth as a crisis worker — physically stopping people from taking their own lives. I learned one foundational truth: <em>the best suicide prevention is connection.</em>"
-        </blockquote>
-        <div class="founder-meta">
-          <div><span class="founder-meta-num">25+</span><span class="founder-meta-lbl">years in mental health</span></div>
-          <div><span class="founder-meta-num">15</span><span class="founder-meta-lbl">years building the framework</span></div>
-        </div>
-        <a href="#story" class="hero-card-link">Read the origin story <span>→</span></a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -3282,130 +3276,11 @@ a { color: inherit; text-decoration: none; }
   </div>
 </section>
 
-<div class="ready-bar">
-  <span class="ready-bar-text">Ready now?</span>
-  <div class="ready-bar-links">
-    <a href="#diagnostic" class="ready-bar-link primary">Get Your Score →</a>
-    <a href="contact.html" class="ready-bar-link ghost">Talk to Our Team</a>
-  </div>
-</div>
-
-<section class="route" id="sectors">
-  <div class="route-inner">
-    <div class="route-head">
-      <h2 class="route-h">Where do you want to <em>start</em>?</h2>
-      <span class="route-sub">Four routes / 60 seconds each</span>
-    </div>
-    <div class="route-grid">
-      <a href="schools.html" class="route-card">
-        <div class="route-num">01 / FOR EDUCATORS</div>
-        <h3 class="route-title">Schools &amp; Districts</h3>
-        <div class="route-body">A behavioral infrastructure that changes how every adult in your building relates to every student — before crisis happens. Social Health Systems reports that Herriman HS suicidal-ideation responses fell from 155 to 5 in one year.</div>
-        <span class="route-arrow">↗</span>
-      </a>
-      <a href="enterprise.html" class="route-card">
-        <div class="route-num">02 / FOR BUSINESS LEADERS</div>
-        <h3 class="route-title">Business &amp; Workplace</h3>
-        <div class="route-body">An embedded change management system that rewires how your people relate — measurably improving retention, psychological safety, and manager effectiveness at scale.</div>
-        <span class="route-arrow">↗</span>
-      </a>
-      <a href="healthcare.html" class="route-card">
-        <div class="route-num">03 / FOR CLINICIANS</div>
-        <h3 class="route-title">Healthcare</h3>
-        <div class="route-body">A relational protocol layer your clinical teams can operationalize across patient interactions, staff culture, and community integration — not a wellness add-on. A behavioral operating standard.</div>
-        <span class="route-arrow">↗</span>
-      </a>
-      <a href="community.html" class="route-card">
-        <div class="route-num">04 / FOR LEADERS</div>
-        <h3 class="route-title">Communities &amp; Families</h3>
-        <div class="route-body">Behavior change programming for parents, youth leaders, and community organizations — built on the same relational protocols that turned around a school in crisis.</div>
-        <span class="route-arrow">↗</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="statband">
-  <div class="statband-inner">
-    <div class="statband-label reveal">The Data</div>
-    <h2 class="statband-headline reveal reveal-d1">
-      Disconnection is no longer anecdotal. <em>It is measurable, expensive, and accelerating.</em>
-    </h2>
-    <div class="stats">
-      <div class="stat reveal reveal-d1">
-        <div class="stat-num">15<span class="sup">cig/day</span><sup class="fn-ref"><a href="#fn1">1</a></sup></div>
-        <div class="stat-label">Physical health impact of social isolation, equivalent to smoking 15 cigarettes a day.</div>
-        <div class="stat-src">U.S. Surgeon General Advisory, 2023</div>
-      </div>
-      <div class="stat reveal reveal-d2">
-        <div class="stat-num stat-word">Gallup<sup class="fn-ref"><a href="#fn2">2</a></sup></div>
-        <div class="stat-label">Gallup's State of the Global Workplace discusses disengagement and the manager relationship. Read the report for its current figures.</div>
-        <div class="stat-src">State of the Global Workplace</div>
-      </div>
-      <div class="stat reveal reveal-d3">
-        <div class="stat-num">91<span class="sup">%</span><sup class="fn-ref"><a href="#fn3">3</a></sup></div>
-        <div class="stat-label">Of teens reporting suicidal ideation cited relationship breakdown as the primary cause.</div>
-        <div class="stat-src">Herriman HS Field Study, 2017–2018</div>
-      </div>
-      <div class="stat reveal reveal-d4">
-        <div class="stat-num">155 <span style="color:var(--muted);">→</span> 5<sup class="fn-ref"><a href="#fn4">4</a></sup></div>
-        <div class="stat-label">Year-over-year drop in reported suicidal ideation at Herriman HS after Level Up curriculum was introduced.</div>
-        <div class="stat-src">SHs Field Outcomes, 2018–2019</div>
-      </div>
-    </div>
-
-    <div class="footnotes reveal" id="footnotes">
-      <div class="footnotes-label">Sources &amp; Methodology</div>
-      <ol class="footnotes-list">
-        <li id="fn1"><span class="fn-num">1</span> U.S. Department of Health &amp; Human Services. (2023). <em>Our Epidemic of Loneliness and Isolation: The U.S. Surgeon General's Advisory on the Healing Effects of Social Connection and Community.</em> Mortality risk equivalent to smoking up to 15 cigarettes/day. <a href="https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf" target="_blank" rel="noopener">View advisory ↗</a></li>
-        <li id="fn2"><span class="fn-num">2</span> Gallup. <em>State of the Global Workplace.</em> Discusses employee disengagement. This site does not restate a dollar figure from the report. <a href="https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx" target="_blank" rel="noopener">View report ↗</a></li>
-        <li id="fn3"><span class="fn-num">3</span> Kozlowski, D. (2018). <em>Herriman High School Field Study, 2017–2018.</em> Self-reported survey data, n=155 students reporting suicidal ideation; relationship breakdown identified as primary contributing factor in 91% of cases. Full methodology available on request.</li>
-        <li id="fn4"><span class="fn-num">4</span> Kozlowski, D. (2019). <em>SHs Field Outcomes Report, Herriman High School.</em> Year-over-year comparison following 2018–2019 implementation of Level Up curriculum. The company reports that suicidal ideation among surveyed students dropped from 155 (pre-intervention) to 5 (post-intervention), and reports a 30% reduction in at-risk behaviors within six months. KUTV Channel 2 News covered a social health class at Herriman High School.</li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="reframe" id="reframe">
-  <div class="reframe-inner">
-    <div>
-      <div class="section-eyebrow reveal">The Operating System</div>
-      <h2 class="reframe-h reveal reveal-d1">Your programs treat symptoms.<br><em class="replaced">We build the infrastructure beneath them.</em></h2>
-      <p class="reframe-body reveal reveal-d2">Social Health Systems installs a behavioral layer on top of a company's existing change-management and leadership-training stack. We do not replace those programs, a talent strategy, or a culture framework already in place. We add the piece those investments depend on and often lack: a short set of observable, repeatable behaviors — shared language, simple moves for pressure moments, and manager-led practice — so the work already spent on strategy, culture, and leadership shows up in daily conversations. That is where expectations get set, feedback is given, tension is addressed, trust is repaired, and teams coordinate under pressure.</p>
-      <div class="vocab reveal reveal-d3">
-        <button class="vocab-item" data-detail="The collapse of relational infrastructure across schools, workplaces, families, and online spaces. The condition beneath today's mental health crisis."><span class="vocab-item-head">Connection Collapse <span class="vocab-plus">+</span></span><span class="vocab-detail"></span></button>
-        <button class="vocab-item" data-detail="The relational value earned through trust, reliability, and consistent presence. The only currency that doesn't depreciate in a recession."><span class="vocab-item-head">Connection Currency™ <span class="vocab-plus">+</span></span><span class="vocab-detail"></span></button>
-        <button class="vocab-item" data-detail="Daily face-to-face interaction practiced as fitness. Just as the heart weakens without cardio, social bonds weaken without practice."><span class="vocab-item-head">Social Cardio <span class="vocab-plus">+</span></span><span class="vocab-detail"></span></button>
-        <button class="vocab-item" data-detail="A communication principle: lead with grounding statements, not interrogations. People connect when they feel understood before they feel evaluated."><span class="vocab-item-head">Statements Before Questions <span class="vocab-plus">+</span></span><span class="vocab-detail"></span></button>
-        <button class="vocab-item" data-detail="The default behavior in most organizations is problem-first. This protocol rewires that default — reducing reactive conflict and increasing psychological safety. "><span class="vocab-item-head">Connection Before Concern <span class="vocab-plus">+</span></span><span class="vocab-detail"></span></button>
-        <button class="vocab-item" data-detail="A person's earned belief in their ability to build and navigate relationships. The 'team chemistry' every leader wants but few know how to install."><span class="vocab-item-head">Connection Confidence™ <span class="vocab-plus">+</span></span><span class="vocab-detail"></span></button>
-      </div>
-    </div>
-    <div class="reframe-visual reveal reveal-d2">
-      <svg viewBox="0 0 500 500">
-        <defs><radialGradient id="core3" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#64748B"/><stop offset="60%" stop-color="#64748B" stop-opacity="0.35"/><stop offset="100%" stop-color="#64748B" stop-opacity="0"/></radialGradient></defs>
-        <g stroke="rgba(15,19,17,0.12)" stroke-width="0.8" fill="none">
-          <line x1="250" y1="250" x2="100" y2="120"/><line x1="250" y1="250" x2="400" y2="120"/><line x1="250" y1="250" x2="430" y2="280"/><line x1="250" y1="250" x2="380" y2="420"/><line x1="250" y1="250" x2="120" y2="400"/><line x1="250" y1="250" x2="80" y2="240"/><line x1="250" y1="250" x2="240" y2="70"/><line x1="250" y1="250" x2="250" y2="430"/>
-        </g>
-        <g stroke="rgba(10,92,68,0.55)" stroke-width="1" fill="none">
-          <line x1="100" y1="120" x2="240" y2="70"/><line x1="240" y1="70" x2="400" y2="120"/><line x1="400" y1="120" x2="430" y2="280"/><line x1="430" y1="280" x2="380" y2="420"/><line x1="380" y1="420" x2="250" y2="430"/><line x1="250" y1="430" x2="120" y2="400"/><line x1="120" y1="400" x2="80" y2="240"/><line x1="80" y1="240" x2="100" y2="120"/>
-        </g>
-        <circle cx="250" cy="250" r="44" fill="url(#core3)"><animate attributeName="r" values="44;58;44" dur="4s" repeatCount="indefinite"/></circle>
-        <circle cx="250" cy="250" r="14" fill="#65A30D"/>
-        <circle cx="250" cy="250" r="6" fill="#ffffff"/>
-        <g fill="#65A30D"><circle cx="100" cy="120" r="9"/><circle cx="240" cy="70" r="8"/><circle cx="400" cy="120" r="9"/><circle cx="430" cy="280" r="10"/><circle cx="380" cy="420" r="8"/><circle cx="250" cy="430" r="9"/><circle cx="120" cy="400" r="8"/><circle cx="80" cy="240" r="10"/></g>
-        <g font-family="'JetBrains Mono',monospace" font-size="9" letter-spacing="1.5" fill="rgba(15,19,17,0.55)" font-weight="500">
-          <text x="100" y="105" text-anchor="middle">SCHOOLS</text><text x="240" y="55" text-anchor="middle">TEAMS</text><text x="400" y="105" text-anchor="middle">FAMILIES</text><text x="455" y="284" text-anchor="start">LEADERS</text><text x="380" y="445" text-anchor="middle">YOUTH</text><text x="250" y="455" text-anchor="middle">CULTURE</text><text x="120" y="425" text-anchor="middle">HEALTH</text><text x="50" y="244" text-anchor="end">COMMUNITY</text>
-        </g>
-        <text x="250" y="288" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" letter-spacing="2" fill="#ffffff" font-weight="600">SHs</text>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<section class="layer how" id="layer">
+<section class="how" id="how">
   <div class="how-inner">
     <div class="how-head reveal">
+      <div class="section-eyebrow">What we do</div>
+      <p class="reframe-body">Social Health Systems installs a behavioral layer on top of a company's existing change-management and leadership-training stack. We do not replace those programs, a talent strategy, or a culture framework already in place. We add the piece those investments depend on and often lack: a short set of observable, repeatable behaviors — shared language, simple moves for pressure moments, and manager-led practice — so the work already spent on strategy, culture, and leadership shows up in daily conversations. That is where expectations get set, feedback is given, tension is addressed, trust is repaired, and teams coordinate under pressure.</p>
       <h2 class="section-title">How the layer works with your existing stack</h2>
     </div>
     <div class="steps">
@@ -3436,7 +3311,7 @@ a { color: inherit; text-decoration: none; }
         <h2 class="section-title">Four behavior-change protocols.<br><em>One relational operating system.</em></h2>
       </div>
       <div class="reveal reveal-d2">
-        <p class="section-intro">Not abstract values to post on a wall. Not a workshop to sit through. These are operational behaviors — trainable, observable, and measurable across any team, classroom, or organization. These four protocols are the public framework.</p>
+        <p class="section-intro">These are operational behaviors — trainable, observable, and measurable across any team, classroom, or organization.</p>
       </div>
     </div>
     <div class="pillar-grid">
@@ -3444,381 +3319,52 @@ a { color: inherit; text-decoration: none; }
         <div class="pillar-icon-wrap"><svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></div>
         <div class="pillar-num">01 / Foundation</div>
         <div class="pillar-title">Connection Before Concern</div>
-        <div class="pillar-body">The default behavior in most organizations is problem-first. This protocol rewires that default — reducing reactive conflict and increasing psychological safety. </div>
+        <div class="pillar-body">Rewires the problem-first default — less reactive conflict, more psychological safety.</div>
       </div>
       <div class="pillar reveal reveal-d2">
         <div class="pillar-icon-wrap"><svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="8" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="7" cy="16" r="2.5"/><circle cx="17" cy="16" r="2.5"/><line x1="7" y1="10.5" x2="7" y2="13.5"/><line x1="17" y1="10.5" x2="17" y2="13.5"/><line x1="9.5" y1="8" x2="14.5" y2="8"/><line x1="9.5" y1="16" x2="14.5" y2="16"/></svg></div>
         <div class="pillar-num">02 / Practice</div>
         <div class="pillar-title">Connection Currency™ Tools</div>
-        <div class="pillar-body">Daily micro-behaviors — eye contact, names, tone, cultural rituals — that make measurable safety deposits into team trust at scale. Trainable at every level. Reinforced continuously, not episodically.</div>
+        <div class="pillar-body">Daily micro-behaviors — eye contact, names, tone, cultural rituals — that deposit measurable trust at every level, reinforced continuously.</div>
       </div>
       <div class="pillar reveal reveal-d3">
         <div class="pillar-icon-wrap"><svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h11M4 17h16"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></div>
         <div class="pillar-num">03 / Communication</div>
         <div class="pillar-title">Statements Before Questions</div>
-        <div class="pillar-body">A communication protocol that shifts the first response in conflict from interrogation to grounding — producing faster de-escalation, stronger trust, and more effective conflict resolution across teams and classrooms.</div>
+        <div class="pillar-body">Shifts the first response in conflict from interrogation to grounding — faster de-escalation and stronger trust across teams and classrooms.</div>
       </div>
       <div class="pillar reveal reveal-d4">
         <div class="pillar-icon-wrap"><svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-7-10a4.5 4.5 0 0 1 7-3 4.5 4.5 0 0 1 7 3c0 5.5-7 10-7 10z"/></svg></div>
         <div class="pillar-num">04 / Response</div>
         <div class="pillar-title">Relational Response to Mental Health™</div>
-        <div class="pillar-body">A five-stage behavioral protocol that replaces reactive crisis response with an emotionally present, connection-first approach — reducing escalation and building a culture where people speak up before they break down.</div>
+        <div class="pillar-body">A five-stage, emotionally present, connection-first protocol that replaces reactive crisis response, so people speak up before they break down.</div>
       </div>
     </div>
     <p class="compare-note" style="margin-top:28px;">The public framework is four behavior protocols.</p>
   </div>
 </section>
 
-<section class="how" id="how">
-  <div class="how-inner">
-    <div class="how-head reveal">
-      <div class="section-eyebrow">How It Deploys</div>
-      <h2 class="section-title">SHs doesn't add a program.<br><em>It installs an operating layer.</em></h2>
-      <p style="font-size:16.5px;line-height:1.65;color:var(--ink-soft);max-width:560px;margin-top:20px;">We embed into the systems you already run — HRIS, LMS, onboarding, leadership development. No rip-and-replace. A relational infrastructure layer that makes everything else work better.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal reveal-d1">
-        <div class="step-num">01</div>
-        <div class="step-tag">Assess</div>
-        <div class="step-title">Baseline your relational ecosystem</div>
-        <div class="step-body">A Social Health audit maps exactly where connection breaks down — across leadership layers, communication patterns, and team culture. You leave with a scored baseline, a gap report, and a 90-day behavior change roadmap.</div>
-      </div>
-      <div class="step reveal reveal-d2">
-        <div class="step-num">02</div>
-        <div class="step-tag">Integrate</div>
-        <div class="step-title">Embed Social Health Intelligence</div>
-        <div class="step-body">The framework integrates directly into your existing infrastructure — HRIS, LMS, onboarding flows, and leadership development. Continuous behavioral reinforcement, not a one-time training event. Your people practice it on Tuesday afternoon.</div>
-      </div>
-      <div class="step reveal reveal-d3">
-        <div class="step-num">03</div>
-        <div class="step-tag">Accredit</div>
-        <div class="step-title">Prove the behavior has changed</div>
-        <div class="step-body">SHa accreditation is the public signal that your culture is built on verified relational behavior — not compliance checkboxes or training certificates. Peer-reviewed. Tiered. The proof that something actually changed.</div>
+<section class="statband" id="why">
+  <div class="statband-inner">
+    <div class="statband-label reveal">Why it matters</div>
+    <div class="stats why-single">
+      <div class="stat reveal">
+        <div class="stat-num">15<span class="sup">cig/day</span><sup class="fn-ref"><a href="#fn1">1</a></sup></div>
+        <div class="stat-label">Physical health impact of social isolation, equivalent to smoking 15 cigarettes a day.</div>
+        <div class="stat-src">U.S. Surgeon General Advisory, 2023</div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="callout-band reveal">
-  <div class="callout">
-    <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.5" fill="currentColor"/></svg>
-    <div><strong>Did you know?</strong> The opposite of connection isn't disagreement — it's indifference. Most teams confuse harmony with health.</div>
-  </div>
-</section>
-
-<section class="compare" id="compare">
-  <div class="compare-inner">
-    <div class="compare-head">
-      <div class="reveal">
-        <div class="section-eyebrow">Why SHs Hits Different</div>
-        <h2 class="section-title">Not another training program.<br><em>The infrastructure they all depend on.</em></h2>
-      </div>
-      <div class="reveal reveal-d2">
-        <p class="section-intro">Every program in this table assumes relational infrastructure exists. SHs is built to practice that layer.</p>
-      </div>
-    </div>
-
-    <div class="compare-table-wrap reveal reveal-d1">
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th></th>
-            <th>DEI Programs</th>
-            <th>EAP / Wellness</th>
-            <th>Leadership Training</th>
-            <th class="ours">Social Health Systems</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th>Primary unit</th>
-            <td>Identity categories</td>
-            <td>Individual symptom</td>
-            <td>Mindset / skill</td>
-            <td class="ours">The relationship itself</td>
-          </tr>
-          <tr>
-            <th>Delivery model</th>
-            <td>Episodic training</td>
-            <td>Opt-in services</td>
-            <td>Workshop / cohort</td>
-            <td class="ours">Embedded operating system</td>
-          </tr>
-          <tr>
-            <th>What's measured</th>
-            <td>Representation</td>
-            <td>Utilization rate</td>
-            <td>Course completion</td>
-            <td class="ours">Connection Currency &amp; behavior</td>
-          </tr>
-          <tr>
-            <th>Time horizon</th>
-            <td>Annual cycle</td>
-            <td>Crisis response</td>
-            <td>Semester / quarter</td>
-            <td class="ours">Continuous reinforcement</td>
-          </tr>
-          <tr>
-            <th>Accreditation</th>
-            <td>Optional / fragmented</td>
-            <td>External provider</td>
-            <td>Certificate of completion</td>
-            <td class="ours">SHa tiers: White, Purple, Black</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="compare-note">SHs doesn't replace these programs. It installs the relational operating layer they all assume exists — and none of them deliver.</p>
-  </div>
-</section>
-
-<section class="research-proof" id="research">
-  <div class="research-proof-inner">
-    <div class="research-proof-head">
-      <div class="reveal">
-        <div class="section-eyebrow">Research-Backed. Operationally Built.</div>
-        <h2 class="section-title">The research proves the need.<br><em>SHs builds the how.</em></h2>
-        <p class="research-proof-kicker">Harvard and UCLA helped establish the what and the why. SHs turns it into behavior organizations can train, measure, and accredit.</p>
-      </div>
-      <div class="reveal reveal-d2">
-        <p class="section-intro">The best research does not change culture by itself. It needs an operating system: daily protocols, reinforcement, credentialing, and proof that behavior has changed.</p>
-      </div>
-    </div>
-
-    <div class="research-proof-grid">
-      <div class="research-proof-card reveal reveal-d1">
-        <div class="research-proof-source">Harvard · Making Caring Common</div>
-        <h3 class="research-proof-title">Loneliness is measurable — and relational.</h3>
-        <p class="research-proof-body">Harvard's research shows loneliness is not simply the absence of people. The quality of relationships is the issue. SHs operationalizes the daily behaviors that create authentic contact.</p>
-      </div>
-      <div class="research-proof-card reveal reveal-d2">
-        <div class="research-proof-source">UCLA · Social Neuroscience</div>
-        <h3 class="research-proof-title">Connection is not soft. It is biological.</h3>
-        <p class="research-proof-body">UCLA's Matthew Lieberman frames social connection as a basic human need. SHs translates that neuroscience into observable protocols leaders and teams can practice under pressure.</p>
-      </div>
-      <div class="research-proof-card reveal reveal-d3">
-        <div class="research-proof-source">Surgeon General · Workplace Cost</div>
-        <h3 class="research-proof-title">Disconnection has an operating cost.</h3>
-        <p class="research-proof-body">The loneliness crisis affects absenteeism, burnout, trust, and performance. SHs gives organizations a way to treat social health as infrastructure — not inspiration.</p>
-      </div>
-    </div>
-
-    <div class="research-proof-footer reveal reveal-d4">
-      <p class="research-proof-note"><strong>Not affiliated with or endorsed by Harvard or UCLA.</strong> Their research supports the foundation. SHs provides the deployment architecture.</p>
-      <a href="#research" class="research-proof-link">Read the Research Foundation →</a>
-    </div>
-  </div>
-</section>
-
-<section class="story" id="story">
-  <div class="story-inner">
-    <div class="story-head">
-      <div class="reveal">
-        <div class="section-eyebrow" style="color:var(--gold);">Field Studies</div>
-        <h2 class="story-title">From <em>seven suicides</em> to a framework.</h2>
-      </div>
-      <div class="reveal reveal-d2">
-        <p class="story-sub">Fifteen years of clinical and field practice — distilled into a framework for organizations, communities, and schools.</p>
-      </div>
-    </div>
-    <div class="timeline-track">
-      <div class="tl-step reveal reveal-d1"><div class="tl-dot"></div><div class="tl-year">2011</div><h3 class="tl-headline">The work begins</h3><p class="tl-body">Clinical and field practice in mental health and crisis intervention crystallizes into a new question: what if the missing pillar isn't mental — it's social?</p></div>
-      <div class="tl-step reveal reveal-d1"><div class="tl-dot"></div><div class="tl-year">2017</div><h3 class="tl-headline">The crisis</h3><p class="tl-body">Herriman HS loses seven students to suicide in a single year. Existing mental health frameworks fail to explain the pattern.</p></div>
-      <div class="tl-step reveal reveal-d2"><div class="tl-dot"></div><div class="tl-year">2018</div><h3 class="tl-headline">The diagnosis</h3><p class="tl-body">Field research finds 91% of suicidal ideation traces to relationship breakdown — not clinical illness. A new category emerges: Social Health.</p></div>
-      <div class="tl-step reveal reveal-d3"><div class="tl-dot"></div><div class="tl-year">2020</div><h3 class="tl-headline">The curriculum</h3><p class="tl-body">Level Up launches at Herriman. Social Health Systems reports a 30% drop in at-risk behavior within six months, and reported ideation of 155 to 5 within a year.</p></div>
-      <div class="tl-step reveal reveal-d4"><div class="tl-dot"></div><div class="tl-year">2024</div><h3 class="tl-headline">The framework</h3><p class="tl-body">SHs describes the work as a change-management framework: four behavior protocols and a tiered accreditation model.</p></div>
-      <div class="tl-step now reveal reveal-d4"><div class="tl-dot"></div><div class="tl-year">2026</div><h3 class="tl-headline">The movement</h3><p class="tl-body">SHs is offering the framework to schools, businesses, and healthcare organizations.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="founder" id="founder">
-  <div class="founder-inner">
-    <div class="founder-head reveal">
-      <div class="section-eyebrow">Meet the Founder</div>
-      <h2 class="section-title">The framework didn't come from a whiteboard. <em>It came from a life.</em></h2>
-    </div>
-
-    <div class="founder-grid">
-      <div class="founder-portrait-lg reveal reveal-d1" data-photo="david-large">
-        <img src="data:image/jpeg;base64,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" alt="David Kozlowski, founder of Social Health Systems" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;">
-        <div class="founder-portrait-caption">
-          <span class="founder-portrait-name">David Kozlowski</span>
-          <span class="founder-portrait-role">Founder · LMFT</span>
-        </div>
-      </div>
-
-      <div class="founder-body reveal reveal-d2">
-        <p class="founder-lede">David Kozlowski is the founder and CEO of Social Health Systems and the architect of the Social Health framework: a behavioral layer that turns connection, trust, and communication into practical, repeatable behaviors organizations can use with the leadership and change work they already run. A licensed marriage and family therapist and a TEDx speaker, he is the author of Youth of the Nation and host of the OG Therapy podcast.</p>
-
-        <div class="founder-credentials">
-          <div class="cred-item">
-            <span class="cred-label">Licensure</span>
-            <span class="cred-val">LMFT, California &amp; Utah</span>
-          </div>
-          <div class="cred-item">
-            <span class="cred-label">Education</span>
-            <span class="cred-val">M.S. Counseling Psychology, National University</span>
-          </div>
-          <div class="cred-item">
-            <span class="cred-label">Experience</span>
-            <span class="cred-val">More than 25 years in mental health &amp; crisis intervention</span>
-          </div>
-          <div class="cred-item">
-            <span class="cred-label">Author</span>
-            <span class="cred-val"><em>Youth of the Nation</em> &nbsp;·&nbsp; <em>Corporations of the Nation</em> (forthcoming)</span>
-          </div>
-        </div>
-
-        <a href="#more-from-david" class="founder-readmore">More from David <span>↓</span></a>
-      </div>
-    </div>
-
-    <div class="news-feature reveal reveal-d1">
-      <div class="news-feature-left">
-        <div class="news-tag">News Coverage</div>
-        <h3 class="news-headline">KUTV covered a social health class at Herriman High School</h3>
-        <p class="news-dek">KUTV Channel 2 News covered a social health class at Herriman High School. Social Health Systems reports that surveyed suicidal-ideation responses fell from 155 to 5 after the Level Up curriculum.</p>
-        <div class="news-meta">
-          <span class="news-source">KUTV Channel 2 · Salt Lake City</span>
-          <a href="https://kutv.com/news/local/new-social-health-class-at-herriman-high-may-expand-to-schools-across-utah" target="_blank" rel="noopener" class="news-watch">Read the KUTV story <span>→</span></a>
-        </div>
-      </div>
-      <div class="news-feature-right">
-        <div class="news-video-thumb">
-          <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="newsGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#65A30D"/>
-                <stop offset="1" stop-color="#65A30D"/>
-              </linearGradient>
-            </defs>
-            <rect width="600" height="380" fill="url(#newsGrad)"/>
-            <g opacity="0.18" stroke="#ffffff" stroke-width="0.8" fill="none">
-              <path d="M0 280 Q 150 240 300 260 T 600 220"/>
-              <path d="M0 310 Q 150 280 300 290 T 600 250"/>
-              <path d="M0 340 Q 150 320 300 320 T 600 290"/>
-            </g>
-            <rect x="40" y="40" width="100" height="32" rx="2" fill="#cc0000"/>
-            <text x="56" y="62" font-family="Inter Tight" font-weight="700" font-size="18" fill="#ffffff">KUTV 2</text>
-            <text x="40" y="100" font-family="JetBrains Mono" font-size="11" letter-spacing="2" fill="#ffffff" font-weight="600">NEWS · HERRIMAN HIGH</text>
-          </svg>
-          <a class="news-play" href="https://kutv.com/news/local/new-social-health-class-at-herriman-high-may-expand-to-schools-across-utah" target="_blank" rel="noopener" aria-label="Read the KUTV story">
-            <svg viewBox="0 0 60 60" fill="none">
-              <circle cx="30" cy="30" r="30" fill="rgba(15,19,17,0.85)"/>
-              <path d="M24 20 L 42 30 L 24 40 Z" fill="#64748B"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="speaking-band" id="speaking">
-  <div class="speaking-band-inner">
-    <div class="eyebrow">Speaking</div>
-    <h2>Keynotes and workshops.</h2>
-    <p>David Kozlowski is available for keynotes and workshops on connection, trust and workplace culture.</p>
-    <a class="btn" href="contact.html">Contact Social Health Systems</a>
-  </div>
-</section>
-
-<section class="media" id="more-from-david">
-  <div class="media-inner">
-    <div class="media-head reveal">
-      <div class="section-eyebrow">More From David</div>
-      <h2 class="section-title">Fifteen years of work. <em>One bookshelf.</em></h2>
-      <p class="section-intro" style="max-width: 620px; margin-top: 20px;">A book, a TEDx talk, the OG Therapy podcast, and news coverage — on the same subject: social health.</p>
-    </div>
-
-    <div class="media-grid">
-      <a href="https://a.co/d/08WzEr9A" target="_blank" rel="noopener" class="media-card media-book reveal reveal-d1">
-        <div class="media-card-tag">Book</div>
-        <div class="media-card-visual media-card-book">
-          <div class="media-book-cover">
-            <div class="media-book-title">Youth of the Nation</div>
-            <div class="media-book-author">DAVID KOZLOWSKI</div>
-          </div>
-        </div>
-        <h3 class="media-card-title">Youth of the Nation</h3>
-        <p class="media-card-body">The origin manifesto. How a high school suicide crisis revealed Social Health as the missing pillar — and what to do about it.</p>
-        <span class="media-card-link">Read the book <span>→</span></span>
-      </a>
-
-      <a href="https://www.ted.com/talks/david_kozlowski_be_a_better_parent_by_partnering_with_your_teen" target="_blank" rel="noopener" class="media-card reveal reveal-d2">
-        <div class="media-card-tag">TEDx Talk</div>
-        <div class="media-card-visual media-card-ted">
-          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
-            <rect width="400" height="240" fill="#0F172A"/>
-            <rect x="40" y="180" width="100" height="36" rx="4" fill="#cc0000"/>
-            <text x="58" y="206" font-family="Inter Tight" font-weight="900" font-size="22" fill="#ffffff">TEDx</text>
-            <text x="40" y="50" font-family="JetBrains Mono" font-size="10" letter-spacing="2" fill="#64748B" font-weight="600">PARENT-TEEN RELATIONSHIPS</text>
-            <circle cx="200" cy="120" r="32" fill="rgba(255,255,255,0.1)"/>
-            <path d="M192 108 L 216 120 L 192 132 Z" fill="#ffffff"/>
-          </svg>
-        </div>
-        <h3 class="media-card-title">"The Parent-Teen Connection"</h3>
-        <p class="media-card-body">David's TEDx talk on the relational mechanics that protect — or fail to protect — teens in the digital age.</p>
-        <span class="media-card-link">Watch the talk <span>→</span></span>
-      </a>
-
-      <a href="https://www.instagram.com/og.therapy" target="_blank" rel="noopener" class="media-card reveal reveal-d3">
-        <div class="media-card-tag">Podcast</div>
-        <div class="media-card-visual media-card-podcast">
-          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="podGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#65A30D"/>
-                <stop offset="1" stop-color="#65A30D"/>
-              </linearGradient>
-            </defs>
-            <rect width="400" height="240" fill="url(#podGrad)"/>
-            <g transform="translate(170,90)">
-              <rect x="0" y="20" width="6" height="20" rx="3" fill="#64748B"/>
-              <rect x="12" y="10" width="6" height="40" rx="3" fill="#64748B"/>
-              <rect x="24" y="0" width="6" height="60" rx="3" fill="#64748B"/>
-              <rect x="36" y="14" width="6" height="32" rx="3" fill="#64748B"/>
-              <rect x="48" y="22" width="6" height="16" rx="3" fill="#64748B"/>
-            </g>
-            <text x="40" y="50" font-family="JetBrains Mono" font-size="10" letter-spacing="2" fill="rgba(255,255,255,0.7)" font-weight="600">EPISODE LIBRARY</text>
-            <text x="40" y="200" font-family="Inter Tight" font-weight="700" font-size="22" fill="#ffffff">OG Therapy</text>
-          </svg>
-        </div>
-        <h3 class="media-card-title">OG Therapy Podcast</h3>
-        <p class="media-card-body">Formerly <em>Light the Fight</em>. Real-time coaching on the relational dynamics inside families, schools, and workplaces.</p>
-        <span class="media-card-link">Listen now <span>→</span></span>
-      </a>
-
-      <a href="https://kutv.com/news/local/new-social-health-class-at-herriman-high-may-expand-to-schools-across-utah" target="_blank" rel="noopener" class="media-card reveal reveal-d4">
-        <div class="media-card-tag">Press &amp; Media</div>
-        <div class="media-card-visual media-card-press">
-          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
-            <rect width="400" height="240" fill="#F8FAFC"/>
-            <g transform="translate(40,40)" fill="#0F172A">
-              <rect x="0" y="0" width="320" height="3" rx="1"/>
-              <rect x="0" y="14" width="240" height="3" rx="1" opacity="0.5"/>
-              <rect x="0" y="50" width="320" height="2" rx="1" opacity="0.3"/>
-              <rect x="0" y="60" width="300" height="2" rx="1" opacity="0.3"/>
-              <rect x="0" y="70" width="280" height="2" rx="1" opacity="0.3"/>
-              <rect x="0" y="90" width="320" height="2" rx="1" opacity="0.3"/>
-              <rect x="0" y="100" width="200" height="2" rx="1" opacity="0.3"/>
-              <rect x="0" y="130" width="2" height="32" fill="#64748B"/>
-              <rect x="14" y="135" width="220" height="3" rx="1"/>
-              <rect x="14" y="148" width="180" height="2" rx="1" opacity="0.5"/>
-            </g>
-          </svg>
-        </div>
-        <h3 class="media-card-title">News &amp; Press Coverage</h3>
-        <p class="media-card-body">KUTV Channel 2 News covered a social health class at Herriman High School.</p>
-        <span class="media-card-link">Read the KUTV story <span>→</span></span>
-      </a>
-    </div>
+    <p class="why-cite reveal" id="fn1"><span class="fn-num">1</span> U.S. Department of Health &amp; Human Services. (2023). <em>Our Epidemic of Loneliness and Isolation: The U.S. Surgeon General's Advisory on the Healing Effects of Social Connection and Community.</em> Mortality risk equivalent to smoking up to 15 cigarettes/day. <a href="https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf" target="_blank" rel="noopener">View advisory ↗</a></p>
   </div>
 </section>
 
 <section class="diagnostic" id="diagnostic">
   <div class="diag-inner">
+    <div class="closing-founder reveal">
+      <div class="section-eyebrow">David Kozlowski</div>
+      <p class="founder-lede">David Kozlowski is the founder and CEO of Social Health Systems and the architect of the Social Health framework: a behavioral layer that turns connection, trust, and communication into practical, repeatable behaviors organizations can use with the leadership and change work they already run. A licensed marriage and family therapist and a TEDx speaker, he is the author of Youth of the Nation and host of the OG Therapy podcast.</p>
+    </div>
+
     <div class="diag-head">
       <div class="reveal">
         <div class="section-eyebrow">Diagnostic</div>
@@ -3862,267 +3408,11 @@ a { color: inherit; text-decoration: none; }
         <a href="#" class="diag-restart" id="diag-restart">↻ Retake the diagnostic</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="insights" id="insights">
-  <div class="insights-inner">
-    <div class="insights-head">
-      <h2 class="insights-title reveal"><em>Research &amp; field notes</em> from a movement in motion.</h2>
-      <a href="#insights" class="insights-link reveal reveal-d2">All Insights →</a>
-    </div>
-    <div class="insights-grid">
-      <article class="insight-card feature reveal reveal-d1">
-        <div class="insight-img">
-          <svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice">
-            <defs><linearGradient id="g1c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#65A30D"/><stop offset="1" stop-color="#65A30D"/></linearGradient></defs>
-            <rect width="600" height="450" fill="url(#g1c)"/>
-            <g stroke="rgba(255,255,255,0.22)" stroke-width="1" fill="none"><circle cx="300" cy="225" r="60"/><circle cx="300" cy="225" r="110"/><circle cx="300" cy="225" r="160"/><circle cx="300" cy="225" r="210"/></g>
-            <circle cx="300" cy="225" r="14" fill="#64748B"/>
-            <circle cx="190" cy="170" r="8" fill="#ffffff"/><circle cx="430" cy="200" r="8" fill="#ffffff"/><circle cx="380" cy="320" r="8" fill="#ffffff"/><circle cx="210" cy="290" r="8" fill="#ffffff"/>
-          </svg>
-          <span class="insight-tag">Field Research</span>
-        </div>
-        <div class="insight-content">
-          <div class="insight-meta"><span>From the Founder</span>May 2026</div>
-          <h3 class="insight-headline"><a href="article-dei-to-shs.html" style="color:inherit">From DEI to SHs: Why the future of inclusion is connection-centered</a></h3>
-          <p class="insight-dek">DEI programs are hitting the same wall — they're seen as compliance checkboxes, not catalysts for real connection. The relational infrastructure beneath them is what's actually missing.</p>
-          <span class="insight-readtime">8 min read</span>
-        </div>
-      </article>
-      <article class="insight-card reveal reveal-d2">
-        <div class="insight-img">
-          <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice">
-            <rect width="600" height="380" fill="#0F172A"/>
-            <g stroke="#64748B" stroke-width="2" fill="none"><path d="M40 280 Q 150 220 260 240 T 480 120 L 560 100"/><path d="M40 320 Q 150 280 260 290 T 480 240 L 560 220" stroke="rgba(179,133,58,0.4)"/></g>
-            <circle cx="480" cy="120" r="6" fill="#64748B"/>
-            <text x="40" y="60" font-family="JetBrains Mono" font-size="11" letter-spacing="2" fill="#64748B" font-weight="600">CONNECTION CURRENCY INDEX</text>
-          </svg>
-          <span class="insight-tag">Data</span>
-        </div>
-        <div class="insight-content">
-          <div class="insight-meta"><span>Workplace</span>Apr 2026</div>
-          <h3 class="insight-headline"><a href="article-360b-problem.html" style="color:inherit">The hidden cost of disconnected teams</a></h3>
-          <p class="insight-dek">What Gallup data really tells us about manager–employee relationships and the productivity gap.</p>
-          <span class="insight-readtime">5 min read</span>
-        </div>
-      </article>
-      <article class="insight-card reveal reveal-d3">
-        <div class="insight-img">
-          <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice">
-            <rect width="600" height="380" fill="#E2E8F0"/>
-            <g fill="#65A30D"><rect x="60" y="220" width="50" height="110"/><rect x="140" y="180" width="50" height="150"/><rect x="220" y="140" width="50" height="190"/><rect x="300" y="100" width="50" height="230"/><rect x="380" y="70" width="50" height="260"/></g>
-            <text x="60" y="60" font-family="JetBrains Mono" font-size="11" letter-spacing="2" fill="#0F172A" font-weight="600">YOUTH OUTCOMES BY YEAR</text>
-          </svg>
-          <span class="insight-tag">Case Study</span>
-        </div>
-        <div class="insight-content">
-          <div class="insight-meta"><span>Schools</span>Mar 2026</div>
-          <h3 class="insight-headline"><a href="article-herriman.html" style="color:inherit">Herriman, five years on: what we learned</a></h3>
-          <p class="insight-dek">A look at the original Social Health field site and what the company reported afterward.</p>
-          <span class="insight-readtime">6 min read</span>
-        </div>
-      </article>
-      <article class="insight-card reveal reveal-d2">
-        <div class="insight-img">
-          <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice">
-            <rect width="600" height="380" fill="#F8FAFC"/>
-            <g stroke="#0F172A" stroke-opacity="0.28" stroke-width="2" fill="none"><circle cx="155" cy="190" r="72"/><circle cx="300" cy="190" r="96"/><circle cx="445" cy="190" r="72"/></g>
-            <g fill="#0F172A" fill-opacity="0.85"><circle cx="155" cy="190" r="10"/><circle cx="300" cy="190" r="12"/><circle cx="445" cy="190" r="10"/></g>
-            <text x="44" y="64" font-family="JetBrains Mono" font-size="11" letter-spacing="2" fill="#0F172A" font-weight="600">SOCIAL CONNECTION</text>
-          </svg>
-          <span class="insight-tag">Social Connection</span>
-        </div>
-        <div class="insight-content">
-          <div class="insight-meta"><span>By Corinne Siaosi</span>Sep 2026</div>
-          <h3 class="insight-headline"><a href="article-loneliness-workplace-schools.html" style="color:inherit">Loneliness in the Workplace and Schools: Why Social Connection Has Become an Organizational Priority</a></h3>
-          <p class="insight-dek">Loneliness is often associated with being physically alone. However, some of the most significant experiences of loneliness happen when people are surrounded by others.</p>
-          <span class="insight-readtime">5 min read</span>
-        </div>
-      </article>
-      <article class="insight-card reveal reveal-d3">
-        <div class="insight-img">
-          <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice">
-            <rect width="600" height="380" fill="#E2E8F0"/>
-            <g stroke="#0F172A" stroke-opacity="0.28" stroke-width="2" fill="none"><circle cx="155" cy="190" r="72"/><circle cx="300" cy="190" r="96"/><circle cx="445" cy="190" r="72"/></g>
-            <g fill="#0F172A" fill-opacity="0.85"><circle cx="155" cy="190" r="10"/><circle cx="300" cy="190" r="12"/><circle cx="445" cy="190" r="10"/></g>
-            <text x="44" y="64" font-family="JetBrains Mono" font-size="11" letter-spacing="2" fill="#0F172A" font-weight="600">PSYCHOLOGICAL SAFETY</text>
-          </svg>
-          <span class="insight-tag">Psychological Safety</span>
-        </div>
-        <div class="insight-content">
-          <div class="insight-meta"><span>By Corinne Siaosi</span>Sep 2026</div>
-          <h3 class="insight-headline"><a href="article-social-anxiety-work-school.html" style="color:inherit">Social Anxiety at Work and School: Building Cultures of Psychological Safety</a></h3>
-          <p class="insight-dek">Every day, valuable ideas go unspoken in classrooms, meetings, and group discussions. A student knows the answer but avoids raising their hand.</p>
-          <span class="insight-readtime">5 min read</span>
-        </div>
-      </article>
-      <article class="insight-card reveal reveal-d1">
-        <div class="insight-img">
-          <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice">
-            <rect width="600" height="380" fill="#65A30D"/>
-            <g stroke="#ffffff" stroke-opacity="0.28" stroke-width="2" fill="none"><circle cx="155" cy="190" r="72"/><circle cx="300" cy="190" r="96"/><circle cx="445" cy="190" r="72"/></g>
-            <g fill="#ffffff" fill-opacity="0.85"><circle cx="155" cy="190" r="10"/><circle cx="300" cy="190" r="12"/><circle cx="445" cy="190" r="10"/></g>
-            <text x="44" y="64" font-family="JetBrains Mono" font-size="11" letter-spacing="2" fill="#ffffff" font-weight="600">DIGITAL CULTURE</text>
-          </svg>
-          <span class="insight-tag">Digital Culture</span>
-        </div>
-        <div class="insight-content">
-          <div class="insight-meta"><span>By Corinne Siaosi</span>Sep 2026</div>
-          <h3 class="insight-headline"><a href="article-digital-fatigue-schools-workplaces.html" style="color:inherit">Digital Fatigue in Schools and Workplaces: The Hidden Cost of an Always-Connected World</a></h3>
-          <p class="insight-dek">Technology has transformed the way people work and learn. Students can access information instantly.</p>
-          <span class="insight-readtime">6 min read</span>
-        </div>
-      </article>
-      <article class="insight-card reveal reveal-d2">
-        <div class="insight-img">
-          <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice">
-            <rect width="600" height="380" fill="#0F172A"/>
-            <g stroke="#ffffff" stroke-opacity="0.28" stroke-width="2" fill="none"><circle cx="155" cy="190" r="72"/><circle cx="300" cy="190" r="96"/><circle cx="445" cy="190" r="72"/></g>
-            <g fill="#ffffff" fill-opacity="0.85"><circle cx="155" cy="190" r="10"/><circle cx="300" cy="190" r="12"/><circle cx="445" cy="190" r="10"/></g>
-            <text x="44" y="64" font-family="JetBrains Mono" font-size="11" letter-spacing="2" fill="#ffffff" font-weight="600">TRUST</text>
-          </svg>
-          <span class="insight-tag">Trust</span>
-        </div>
-        <div class="insight-content">
-          <div class="insight-meta"><span>By Corinne Siaosi</span>Sep 2026</div>
-          <h3 class="insight-headline"><a href="article-trust-building-schools-workplaces.html" style="color:inherit">Trust Building in Schools and Workplaces: The Foundation of Stronger Organizations</a></h3>
-          <p class="insight-dek">Trust is one of the most important forces shaping any organization, yet it is often treated as something that either exists or does not. Leaders may say a team needs more trust.</p>
-          <span class="insight-readtime">5 min read</span>
-        </div>
-      </article>
-      <article class="insight-card reveal reveal-d3">
-        <div class="insight-img">
-          <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice">
-            <rect width="600" height="380" fill="#64748B"/>
-            <g stroke="#ffffff" stroke-opacity="0.28" stroke-width="2" fill="none"><circle cx="155" cy="190" r="72"/><circle cx="300" cy="190" r="96"/><circle cx="445" cy="190" r="72"/></g>
-            <g fill="#ffffff" fill-opacity="0.85"><circle cx="155" cy="190" r="10"/><circle cx="300" cy="190" r="12"/><circle cx="445" cy="190" r="10"/></g>
-            <text x="44" y="64" font-family="JetBrains Mono" font-size="11" letter-spacing="2" fill="#ffffff" font-weight="600">CONFLICT RESOLUTION</text>
-          </svg>
-          <span class="insight-tag">Conflict Resolution</span>
-        </div>
-        <div class="insight-content">
-          <div class="insight-meta"><span>By Corinne Siaosi</span>Sep 2026</div>
-          <h3 class="insight-headline"><a href="article-peer-conflict-schools-workplaces.html" style="color:inherit">Peer Conflict in Schools and Workplaces: How Organizations Can Turn Disagreement Into Growth</a></h3>
-          <p class="insight-dek">Conflict is unavoidable wherever people interact. Students disagree with classmates.</p>
-          <span class="insight-readtime">5 min read</span>
-        </div>
-      </article>
-      <article class="insight-card reveal reveal-d1">
-        <div class="insight-img">
-          <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice">
-            <rect width="600" height="380" fill="#86EFAC"/>
-            <g stroke="#0F172A" stroke-opacity="0.28" stroke-width="2" fill="none"><circle cx="155" cy="190" r="72"/><circle cx="300" cy="190" r="96"/><circle cx="445" cy="190" r="72"/></g>
-            <g fill="#0F172A" fill-opacity="0.85"><circle cx="155" cy="190" r="10"/><circle cx="300" cy="190" r="12"/><circle cx="445" cy="190" r="10"/></g>
-            <text x="44" y="64" font-family="JetBrains Mono" font-size="11" letter-spacing="2" fill="#0F172A" font-weight="600">PSYCHOLOGICAL SAFETY</text>
-          </svg>
-          <span class="insight-tag">Psychological Safety</span>
-        </div>
-        <div class="insight-content">
-          <div class="insight-meta"><span>By Corinne Siaosi</span>Sep 2026</div>
-          <h3 class="insight-headline"><a href="article-psychological-safety-schools-workplaces.html" style="color:inherit">Psychological Safety in Schools and Workplaces: Creating Environments Where People Feel Safe to Speak Up</a></h3>
-          <p class="insight-dek">Every organization wants people to contribute their best ideas. Schools want students to ask questions, participate in discussions, and take ownership of their learning.</p>
-          <span class="insight-readtime">6 min read</span>
-        </div>
-      </article>
-      <article class="insight-card reveal reveal-d2">
-        <div class="insight-img">
-          <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice">
-            <rect width="600" height="380" fill="#ffffff"/>
-            <g stroke="#0F172A" stroke-opacity="0.28" stroke-width="2" fill="none"><circle cx="155" cy="190" r="72"/><circle cx="300" cy="190" r="96"/><circle cx="445" cy="190" r="72"/></g>
-            <g fill="#0F172A" fill-opacity="0.85"><circle cx="155" cy="190" r="10"/><circle cx="300" cy="190" r="12"/><circle cx="445" cy="190" r="10"/></g>
-            <text x="44" y="64" font-family="JetBrains Mono" font-size="11" letter-spacing="2" fill="#0F172A" font-weight="600">BELONGING</text>
-          </svg>
-          <span class="insight-tag">Belonging</span>
-        </div>
-        <div class="insight-content">
-          <div class="insight-meta"><span>By Corinne Siaosi</span>Sep 2026</div>
-          <h3 class="insight-headline"><a href="article-belonging-schools-workplaces.html" style="color:inherit">Building a Sense of Belonging in Schools and Workplaces: Why Connection Shapes Culture</a></h3>
-          <p class="insight-dek">A strong culture is not defined only by who is included. It is defined by whether people feel that they have a meaningful place within it.</p>
-          <span class="insight-readtime">6 min read</span>
-        </div>
-      </article>
-      <article class="insight-card reveal reveal-d3">
-        <div class="insight-img">
-          <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice">
-            <rect width="600" height="380" fill="#F8FAFC"/>
-            <g stroke="#0F172A" stroke-opacity="0.28" stroke-width="2" fill="none"><circle cx="155" cy="190" r="72"/><circle cx="300" cy="190" r="96"/><circle cx="445" cy="190" r="72"/></g>
-            <g fill="#0F172A" fill-opacity="0.85"><circle cx="155" cy="190" r="10"/><circle cx="300" cy="190" r="12"/><circle cx="445" cy="190" r="10"/></g>
-            <text x="44" y="64" font-family="JetBrains Mono" font-size="11" letter-spacing="2" fill="#0F172A" font-weight="600">EMOTIONAL INTELLIGENCE</text>
-          </svg>
-          <span class="insight-tag">Emotional Intelligence</span>
-        </div>
-        <div class="insight-content">
-          <div class="insight-meta"><span>By Corinne Siaosi</span>Sep 2026</div>
-          <h3 class="insight-headline"><a href="article-emotional-intelligence-schools-workplaces.html" style="color:inherit">Emotional Intelligence in Schools and Workplaces: The Skills Behind Stronger Relationships</a></h3>
-          <p class="insight-dek">Strong relationships do not happen by accident. They are built through the ability to understand emotions, communicate clearly, and respond effectively to the people around us.</p>
-          <span class="insight-readtime">5 min read</span>
-        </div>
-      </article>
-      <article class="insight-card reveal reveal-d1">
-        <div class="insight-img">
-          <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice">
-            <rect width="600" height="380" fill="#E2E8F0"/>
-            <g stroke="#0F172A" stroke-opacity="0.28" stroke-width="2" fill="none"><circle cx="155" cy="190" r="72"/><circle cx="300" cy="190" r="96"/><circle cx="445" cy="190" r="72"/></g>
-            <g fill="#0F172A" fill-opacity="0.85"><circle cx="155" cy="190" r="10"/><circle cx="300" cy="190" r="12"/><circle cx="445" cy="190" r="10"/></g>
-            <text x="44" y="64" font-family="JetBrains Mono" font-size="11" letter-spacing="2" fill="#0F172A" font-weight="600">BURNOUT</text>
-          </svg>
-          <span class="insight-tag">Burnout</span>
-        </div>
-        <div class="insight-content">
-          <div class="insight-meta"><span>By Corinne Siaosi</span>Sep 2026</div>
-          <h3 class="insight-headline"><a href="article-burnout-schools-workplaces.html" style="color:inherit">Burnout in Schools and Workplaces: Why Connection Matters More Than Ever</a></h3>
-          <p class="insight-dek">Burnout is often described as the result of doing too much for too long. While workload, pressure, and expectations certainly contribute to exhaustion, burnout is rarely caused by one factor alone.</p>
-          <span class="insight-readtime">5 min read</span>
-        </div>
-      </article>
+    <div class="hero-actions closing-contact" id="cta">
+      <a href="contact.html" class="btn btn-primary">Talk with the team <span class="btn-arrow">→</span></a>
     </div>
   </div>
 </section>
-
-<section class="cta" id="cta">
-  <div class="cta-inner">
-    <div class="cta-eyebrow">Deploy Social Health</div>
-    <h2 class="cta-headline">The relational layer is missing.<br><em>Here's how you install it.</em></h2>
-    <p class="cta-sub">Social Health is measurable, trainable, and accreditable. Choose your entry point.</p>
-
-    <div class="cta-paths">
-      <a href="#diagnostic" class="cta-path">
-        <div class="cta-path-num">01</div>
-        <div class="cta-path-tag">For Individuals</div>
-        <h3 class="cta-path-title">Measure Your Relational Baseline</h3>
-        <p class="cta-path-body">Take the 60-second diagnostic. Get your Social Health Score, your tier classification, and a personalized starting point for behavior change.</p>
-        <span class="cta-path-arrow">→</span>
-      </a>
-      <a href="accreditation.html" class="cta-path featured">
-        <div class="cta-path-num">02</div>
-        <div class="cta-path-tag">For Organizations</div>
-        <h3 class="cta-path-title">Deploy the Operating System</h3>
-        <p class="cta-path-body">SHa accreditation is how organizations go on record — publicly committing that their culture is built on verified relational behavior, not compliance theater.</p>
-        <span class="cta-path-arrow">→</span>
-      </a>
-      <a href="contact.html" class="cta-path">
-        <div class="cta-path-num">03</div>
-        <div class="cta-path-tag">For Leaders &amp; Partners</div>
-        <h3 class="cta-path-title">Talk with the team</h3>
-        <p class="cta-path-body">A conversation about your organization and whether the Social Health framework is a fit.</p>
-        <span class="cta-path-arrow">→</span>
-      </a>
-    </div>
-
-    <p class="cta-footer">Or: <a href="https://a.co/d/08WzEr9A" target="_blank" rel="noopener">read David's book</a>, <a href="https://www.ted.com/talks/david_kozlowski_be_a_better_parent_by_partnering_with_your_teen" target="_blank" rel="noopener">watch the TEDx talk</a>, or <a href="https://www.instagram.com/og.therapy" target="_blank" rel="noopener">subscribe to OG Therapy</a>.</p>
-  </div>
-</section>
-
-<div class="sticky-ribbon" id="sticky">
-  <div class="sticky-text"><strong>What's your Social Health Score?</strong> 60-second diagnostic.</div>
-  <div class="sticky-actions">
-    <span class="sticky-time">4 questions</span>
-    <a href="#diagnostic" class="sticky-btn">Find out →</a>
-    <button class="sticky-close" id="sticky-close">×</button>
-  </div>
-</div>
-
 
 <footer class="footer">
   <div class="footer-quote-band">
@@ -4166,6 +3456,8 @@ a { color: inherit; text-decoration: none; }
           <li><a href="article-loneliness-workplace-schools.html">Loneliness in Workplaces and Schools</a></li>
           <li><a href="article-social-anxiety-work-school.html">Social Anxiety at Work and School</a></li>
           <li><a href="article-digital-fatigue-schools-workplaces.html">Digital Fatigue</a></li>
+          <li><a href="article-trust-building-schools-workplaces.html">Trust Building</a></li>
+          <li><a href="article-peer-conflict-schools-workplaces.html">Peer Conflict</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -4180,9 +3472,12 @@ a { color: inherit; text-decoration: none; }
       <div class="footer-col">
         <h4>Resources</h4>
         <ul>
-          <li><a href="#research">Research Foundation</a></li>
           <li><a href="article-herriman.html">Herriman Case Study</a></li>
           <li><a href="article-360b-problem.html">Disconnection and productivity</a></li>
+          <li><a href="article-psychological-safety-schools-workplaces.html">Psychological Safety</a></li>
+          <li><a href="article-belonging-schools-workplaces.html">Belonging</a></li>
+          <li><a href="article-emotional-intelligence-schools-workplaces.html">Emotional Intelligence</a></li>
+          <li><a href="article-burnout-schools-workplaces.html">Burnout</a></li>
           <li><a href="https://a.co/d/08WzEr9A" target="_blank" rel="noopener">Youth of the Nation (Book)</a></li>
           <li><a href="https://www.instagram.com/og.therapy" target="_blank" rel="noopener">OG Therapy Podcast</a></li>
         </ul>
@@ -4233,11 +3528,11 @@ const sectionLabels = {
   'hero': 'Hero',
   'trustbar': 'Featured On',
   'route': 'Where to Start',
-  'statband': 'The Data',
+  'statband': 'Why it matters',
   'reframe': 'The Operating System',
   'layer': 'How the Layer Works',
   'pillars': 'Behavioral Architecture',
-  'how': 'How It Deploys',
+  'how': 'What we do',
   'compare': 'Why SHs Hits Different',
   'research-proof': 'Research Foundation',
   'research': 'Research Foundation',
@@ -4347,21 +3642,24 @@ document.querySelectorAll('.vocab-item').forEach(item => {
   });
 });
 const sticky = document.getElementById('sticky');
+const stickyClose = document.getElementById('sticky-close');
 let stickyDismissed = sessionStorage.getItem('shi-sticky-dismissed-c') === '1';
-window.addEventListener('scroll', () => {
-  if (stickyDismissed) return;
-  const scrolled = window.scrollY;
-  const docH = document.documentElement.scrollHeight - window.innerHeight;
-  const pct = scrolled / docH;
-  const ctaEl = document.getElementById('cta');
-  const ctaTop = ctaEl ? ctaEl.getBoundingClientRect().top + window.scrollY : Infinity;
-  const pastCTA = scrolled > ctaTop - window.innerHeight;
-  sticky.classList.toggle('show', pct > 0.18 && !pastCTA);
-});
-document.getElementById('sticky-close').addEventListener('click', () => {
-  sticky.classList.remove('show'); stickyDismissed = true;
-  sessionStorage.setItem('shi-sticky-dismissed-c', '1');
-});
+if (sticky && stickyClose) {
+  window.addEventListener('scroll', () => {
+    if (stickyDismissed) return;
+    const scrolled = window.scrollY;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docH > 0 ? scrolled / docH : 0;
+    const ctaEl = document.getElementById('cta');
+    const ctaTop = ctaEl ? ctaEl.getBoundingClientRect().top + window.scrollY : Infinity;
+    const pastCTA = scrolled > ctaTop - window.innerHeight;
+    sticky.classList.toggle('show', pct > 0.18 && !pastCTA);
+  });
+  stickyClose.addEventListener('click', () => {
+    sticky.classList.remove('show'); stickyDismissed = true;
+    sessionStorage.setItem('shi-sticky-dismissed-c', '1');
+  });
+}
 const QUESTIONS = [
   { q: "When someone shares a problem at work, your team's first move is usually to —", options: [{label:'Jump to solutions or advice',val:1},{label:'Ask clarifying questions',val:2},{label:'Acknowledge feelings, then respond',val:4},{label:'Sit with them in it before anything else',val:5},{label:"Honestly — it depends who it is",val:3}]},
   { q: "How often does leadership engage in face-to-face, non-transactional conversation with their teams?", options: [{label:'Rarely — meetings only',val:1},{label:'Quarterly, structured',val:2},{label:'Monthly, mixed',val:3},{label:'Weekly, intentional',val:4},{label:'It is the operating rhythm',val:5}]},
