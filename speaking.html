@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Speaking and Keynotes | Social Health Systems</title>
-<meta name="description" content="David Kozlowski is available for keynotes and workshops on connection, trust and workplace culture.">
+<title>David Kozlowski | Speaker | Social Health Systems</title>
+<meta name="description" content="David Kozlowski, Founder and CEO of Social Health Systems. Signature talks, audiences, and booking.">
 <link rel="canonical" href="https://socialhealthsystems.com/speaking.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://socialhealthsystems.com/speaking.html">
-<meta property="og:title" content="Speaking and Keynotes | Social Health Systems">
-<meta property="og:description" content="David Kozlowski is available for keynotes and workshops on connection, trust and workplace culture.">
+<meta property="og:title" content="David Kozlowski | Speaker | Social Health Systems">
+<meta property="og:description" content="David Kozlowski, Founder and CEO of Social Health Systems. Signature talks, audiences, and booking.">
 <meta property="og:site_name" content="Social Health Systems">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Speaking and Keynotes | Social Health Systems">
-<meta name="twitter:description" content="David Kozlowski is available for keynotes and workshops on connection, trust and workplace culture.">
+<meta name="twitter:title" content="David Kozlowski | Speaker | Social Health Systems">
+<meta name="twitter:description" content="David Kozlowski, Founder and CEO of Social Health Systems. Signature talks, audiences, and booking.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -24,7 +24,16 @@
   "alternateName": "SHs",
   "url": "https://socialhealthsystems.com/",
   "logo": "https://socialhealthsystems.com/og-image.png",
-  "description": "Social Health Systems is a for-profit company. David Kozlowski is available for keynotes and workshops on connection, trust and workplace culture."
+  "description": "Social Health Systems is a for-profit company."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "David Kozlowski",
+  "jobTitle": "Founder and CEO, Social Health Systems",
+  "url": "https://socialhealthsystems.com/speaking.html"
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,9 +48,10 @@
   --line: rgba(15, 23, 42, 0.1);
   --green-text: #3f6212;
   --f-display: "Inter Tight", system-ui, sans-serif;
+  --f-serif: "Source Serif 4", Georgia, serif;
   --f-sans: "Inter Tight", system-ui, sans-serif;
   --f-mono: "JetBrains Mono", monospace;
-  --max: 860px;
+  --max: 1120px;
   --gutter: clamp(20px, 4vw, 64px);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -58,20 +68,175 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
 .brand-mark { width: 32px; height: 32px; }
 .brand-sub { display: block; font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green-text); font-weight: 500; }
-.page { max-width: var(--max); margin: 0 auto; padding: 72px var(--gutter) 96px; }
-.page-eyebrow { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-text); margin-bottom: 16px; }
-h1 { font-weight: 500; font-size: clamp(36px, 5vw, 58px); letter-spacing: -0.035em; line-height: 1.05; margin-bottom: 20px; }
-.lede { font-size: 20px; line-height: 1.6; color: var(--ink-soft); margin-bottom: 28px; }
-.btn {
-  display: inline-flex; align-items: center;
-  padding: 14px 22px; border-radius: 4px;
-  background: #0f172a; color: #ffffff; font-weight: 600; font-size: 15px;
-}
-.btn:hover { background: var(--green-text); }
+h1, h2, h3 { font-family: var(--f-display); }
 .footer { background: var(--bg-2); padding: 28px var(--gutter); text-align: center; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--ink-soft); border-top: 1px solid var(--line); }
 .footer a { color: var(--green-text); }
 </style>
 <link rel="stylesheet" href="site.css">
+<style>
+.speaker-hero {
+  padding: 64px var(--gutter) 36px;
+  border-bottom: 1px solid var(--line);
+}
+.speaker-wrap { max-width: var(--max); margin: 0 auto; }
+.page-eyebrow {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green-text);
+  margin-bottom: 16px;
+}
+.page-title {
+  font-weight: 500;
+  font-size: clamp(36px, 5vw, 60px);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+.page-sub {
+  max-width: 40rem;
+  color: var(--ink-soft);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.speaker-body {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 48px var(--gutter) 72px;
+}
+.lede-block p,
+.speaker-section > p {
+  max-width: 42rem;
+  font-size: 17.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+.lede-block p:last-child { margin-bottom: 0; }
+.pull {
+  max-width: 40rem;
+  margin: 28px 0 0;
+  padding: 2px 0 2px 20px;
+  border-left: 3px solid #65A30D;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.4;
+  color: var(--ink);
+}
+.speaker-section {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.speaker-section h2 {
+  font-weight: 600;
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin: 0 0 18px;
+  color: var(--ink);
+}
+.talk-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+.talk-card {
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 8px;
+  padding: 22px 22px 20px;
+}
+.talk-kicker {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--green-text);
+  margin: 0 0 10px;
+  line-height: 1.45;
+}
+.talk-card h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.talk-card p:last-child {
+  margin: 0;
+  color: #334155;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.source-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  max-width: 46rem;
+  border-top: 1px solid var(--line);
+}
+.source-list a {
+  display: block;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  line-height: 1.5;
+  font-size: 16px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: rgba(63, 98, 18, 0.65);
+}
+.source-list a:hover {
+  color: var(--green-text);
+  text-decoration-color: var(--green-text);
+}
+.book-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.book-links .btn {
+  background: #ffffff;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 18px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: center;
+}
+.book-links .btn:hover { background: #d9f99d; color: #0f172a; }
+.speaking-band .book-note {
+  margin-top: 18px;
+  margin-bottom: 0;
+  font-size: 16px;
+}
+@media (max-width: 800px) {
+  .speaker-hero { padding-top: 48px; padding-bottom: 28px; }
+  .speaker-body { padding-top: 36px; padding-bottom: 56px; }
+  .speaker-section { margin-top: 40px; padding-top: 28px; }
+}
+@media (min-width: 801px) {
+  .talk-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+}
+@media (max-width: 640px) {
+  .book-links { flex-direction: column; align-items: stretch; }
+  .page-title { font-size: 36px; }
+  .pull { font-size: 20px; }
+}
+</style>
 <meta property="og:image" content="https://socialhealthsystems.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -93,18 +258,91 @@ h1 { font-weight: 500; font-size: clamp(36px, 5vw, 58px); letter-spacing: -0.035
     <a href="why-social-health-systems.html">Why SHs</a>
     <a href="about.html">About</a>
     <a href="team.html">Team</a>
-    <a href="speaking.html" aria-current="page">Speaking</a>
+    <a href="speaking.html" aria-current="page">David Kozlowski</a>
     <a href="contact.html">Contact</a>
     <a class="nav-cta nav-cta-menu" href="https://calendar.app.google/Qd5DaC5wspfv7H7n7" target="_blank" rel="noopener">Book a Strategy Call</a>
   </div>
   <a class="nav-cta" href="https://calendar.app.google/Qd5DaC5wspfv7H7n7" target="_blank" rel="noopener">Book a Strategy Call</a>
 </nav>
 
-<main class="page">
-  <div class="page-eyebrow">Speaking</div>
-  <h1>Keynotes and workshops.</h1>
-  <p class="lede">David Kozlowski is available for keynotes and workshops on connection, trust and workplace culture.</p>
-  <a class="btn" href="contact.html">Contact Social Health Systems</a>
+<main>
+  <header class="speaker-hero">
+    <div class="speaker-wrap">
+      <div class="page-eyebrow">David Kozlowski</div>
+      <h1 class="page-title">David Kozlowski</h1>
+      <p class="page-sub">Founder &amp; CEO | TEDx Speaker | Author | Social Health Educator</p>
+    </div>
+  </header>
+
+  <div class="speaker-body">
+    <div class="lede-block">
+      <p>David Kozlowski's work focuses on one of the most fundamental challenges facing individuals, communities and organizations: the ability to build and maintain effective human relationships.</p>
+      <p>His background spans mental health, crisis intervention, education and community development. Through his work with young people, families and schools, David developed practical approaches to teaching connection, communication and relationship skills.</p>
+      <p>Today, through Social Health Systems, he applies these principles to workplace leadership and organizational change, helping bridge the gap between what organizations teach and how people actually behave.</p>
+      <p>David is a TEDx speaker, author of Youth of the Nation, and host of the OG Therapy podcast.</p>
+      <blockquote class="pull">His message is simple: technology, strategy and leadership systems are only as effective as the people responsible for carrying them out.</blockquote>
+    </div>
+
+    <section class="speaker-section" aria-labelledby="talks-heading">
+      <h2 id="talks-heading">Signature talks</h2>
+      <div class="talk-grid">
+        <article class="talk-card">
+          <p class="talk-kicker">Leadership / keynote</p>
+          <h3>The Behavioral Layer: Why Change Programs Stall in the Conversation</h3>
+          <p>Most change and leadership programs fail at the same point: the plan is sound, but the behaviors that carry it out never change. This session shows how a behavioral layer sits on top of the change-management and leadership tools a company already uses, turning connection, trust, and communication into measurable, repeatable habits.</p>
+        </article>
+        <article class="talk-card">
+          <p class="talk-kicker">Leadership / keynote or workshop</p>
+          <h3>The Last Mile of Leadership: Behaviors That Carry Out the Program You Already Have</h3>
+          <p>Organizations already invest in training and change management. This session focuses on the last mile: the daily conversations where those programs stall, and the habits that help people carry the work through without replacing the stack they already have.</p>
+        </article>
+        <article class="talk-card">
+          <p class="talk-kicker">Health and wellness / people and culture audiences</p>
+          <h3>The Health of the People Running the Company Is in the Conversation</h3>
+          <p>Performance, retention, and trust depend on the quality of working relationships. This talk applies social health principles to the conversations that shape how people actually work together.</p>
+        </article>
+        <article class="talk-card">
+          <p class="talk-kicker">Managers / workshop</p>
+          <h3>After the Offsite: The Habits That Make Leadership Training Stick</h3>
+          <p>Formal training ends. The work does not. This session is for managers who have to turn a leadership or change program into daily practice — the behaviors that make the training show up in the next one-on-one, the next team meeting, and the next hard conversation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="speaker-section" aria-labelledby="audiences-heading">
+      <h2 id="audiences-heading">Audiences and formats</h2>
+      <p>David is available for keynotes, workshops, and leadership offsites with executive teams, managers, and people-and-culture or health-and-wellness audiences.</p>
+      <p>Sessions can stand alone or sit alongside a company's existing leadership, change-management, or training work. The aim is to add a behavioral layer, not to replace a program already in place.</p>
+    </section>
+
+    <section class="speaker-section" aria-labelledby="seen-heading">
+      <h2 id="seen-heading">Seen and heard</h2>
+      <p>Independent, publicly verifiable sources.</p>
+      <ul class="source-list">
+        <li><a href="https://www.ted.com/talks/david_kozlowski_be_a_better_parent_by_partnering_with_your_teen" target="_blank" rel="noopener">TEDxSaltLakeCity, September 2019. David's talk, "Be a better parent by partnering with your teen."</a></li>
+        <li><a href="https://studio5.ksl.com/kids-learn-social-health-skills-help-mental-health/" target="_blank" rel="noopener">KSL Studio 5, May 3, 2024. Article on David's case for teaching social health skills.</a></li>
+        <li><a href="https://sports.ksl.com/ncaa/utah/david-kozlowski-junior-seau-book-release/516312" target="_blank" rel="noopener">KSL Sports, May 6, 2024. Feature on the release of his book, Youth of the Nation.</a></li>
+        <li><a href="https://sports.ksl.com/ncaa/utah/former-ute-david-kozlowski-kryptonite-to-depression-is-connection/501580" target="_blank" rel="noopener">KSL Sports, May 25, 2023. Profile of David's work on connection and social health.</a></li>
+        <li><a href="https://kutv.com/news/local/new-social-health-class-at-herriman-high-may-expand-to-schools-across-utah" target="_blank" rel="noopener">KUTV 2 News, August 13, 2021. News story on the Level Up social health class David developed at Herriman High School.</a></li>
+        <li><a href="https://supercast.jordandistrict.org/099-hhs-teacher-david-kozlowski-talks-about-teens-and-social-health/" target="_blank" rel="noopener">Jordan School District Supercast, Episode 99, August 6, 2021. The district's official podcast, hosted by Superintendent Anthony Godfrey, interviews David — then a Herriman High School teacher — about the Level Up class he created.</a></li>
+        <li><a href="https://wvpress.org/wvpa-sharing/coplin-health-systems-to-host-discussion-with-therapist-david-kozlowski-about-improving-relationships/" target="_blank" rel="noopener">West Virginia Press Association, March 15, 2024. Article announcing a free public discussion with David, hosted by Coplin Health Systems, scheduled for March 19, 2024, at Parkersburg High School in Parkersburg, W.Va.</a></li>
+        <li><a href="https://podcasts.apple.com/us/podcast/og-therapy-podcast/id1354722078" target="_blank" rel="noopener">OG Therapy Podcast. David hosts the show (formerly Light the Fight).</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="speaking-band" aria-labelledby="book-heading">
+    <div class="speaking-band-inner">
+      <h2 id="book-heading">Book David to speak</h2>
+      <p>To inquire about a keynote, workshop, or leadership offsite, contact Social Health Systems.</p>
+      <ul class="book-links">
+        <li><a class="btn" href="contact.html">Contact form</a></li>
+        <li><a class="btn" href="mailto:info@socialhealthsystems.com">info@socialhealthsystems.com</a></li>
+        <li><a class="btn" href="https://calendar.app.google/Qd5DaC5wspfv7H7n7" target="_blank" rel="noopener">book a strategy call</a></li>
+      </ul>
+      <p class="book-note">On the contact form, choose Speaking / Keynote.</p>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
