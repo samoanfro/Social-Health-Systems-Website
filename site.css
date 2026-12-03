@@ -195,6 +195,28 @@ table th {
   gap: 12px;
 }
 #nav .brand { flex: 0 0 auto; }
+#nav .brand-mark,
+.footer .brand-mark {
+  width: auto;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+#nav .brand-mark:hover { transform: none; }
+#nav .brand-mark img,
+.footer .brand-mark img {
+  height: 40px;
+  width: auto;
+  max-width: 46vw;
+  display: block;
+}
+.footer .brand-mark {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.footer .brand-mark img { height: 34px; }
 #nav .nav-links {
   display: flex;
   flex: 1;
@@ -214,6 +236,7 @@ table th {
 #nav .nav-links a[aria-current="page"] { color: var(--green-text); }
 
 @media (max-width: 1180px) {
+  #nav .brand-mark img { height: 32px; }
   #nav .nav-toggle { display: inline-flex; }
   #nav .nav-donate { display: none; }
   #nav .nav-links {
