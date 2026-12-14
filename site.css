@@ -440,3 +440,27 @@ table th {
   color: #0f172a;
 }
 .speaking-band .btn:hover { background: #d9f99d; color: #0f172a; }
+
+/* Insights link beside Back to Home on interior pages */
+.nav > .nav-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px 20px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.page-nav-inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+@media (max-width: 720px) {
+  .nav:has(.nav-end) {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .nav > .nav-end { flex-basis: 100%; }
+}
