@@ -30,4 +30,4 @@ The public-facing website for **Social Health Systems (SHs)** — building the i
 - All assets inline (SVG illustrations, base64 photos)
 - 272KB total site weight
 
-© 2011–2026 Social Health Systems
+© 2026 Social Health Systems
