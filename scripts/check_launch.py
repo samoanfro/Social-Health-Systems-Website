@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guard the Vā launch page against retired copy and missing sections."""
+"""Guard the eight-page Vā site."""
 
 from __future__ import annotations
 
@@ -7,10 +7,31 @@ import html
 import re
 import sys
 from pathlib import Path
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 TEXT_SUFFIXES = {".html", ".css", ".js", ".json", ".md", ".xml", ".txt", ".svg"}
 SKIP_DIRS = {".git"}
+PAGES = [
+    "index.html",
+    "what-is-va/index.html",
+    "foundations/index.html",
+    "certification/index.html",
+    "how-we-start/index.html",
+    "schools-and-healthcare/index.html",
+    "about/index.html",
+    "book/index.html",
+]
+CANONICAL = {
+    "index.html": "https://socialhealthsystems.com/",
+    "what-is-va/index.html": "https://socialhealthsystems.com/what-is-va/",
+    "foundations/index.html": "https://socialhealthsystems.com/foundations/",
+    "certification/index.html": "https://socialhealthsystems.com/certification/",
+    "how-we-start/index.html": "https://socialhealthsystems.com/how-we-start/",
+    "schools-and-healthcare/index.html": "https://socialhealthsystems.com/schools-and-healthcare/",
+    "about/index.html": "https://socialhealthsystems.com/about/",
+    "book/index.html": "https://socialhealthsystems.com/book/",
+}
 
 BANNED = [
     "social health initiative",
@@ -18,6 +39,7 @@ BANNED = [
     "pokémon",
     "pokemon",
     "tautai",
+    "korn ferry",
     "social layer",
     "social health curriculum",
     "social health certified",
@@ -43,6 +65,7 @@ REQUIRED = [
     "Statements Before Questions",
     "Permission to Come Aboard",
     "The Control Flip",
+    "Hey, would you mind if I ask you a question?",
     "Social Cardio",
     "Relational and Emotional Safety + Fluency",
     "RESF",
@@ -54,11 +77,11 @@ REQUIRED = [
     "Master Wayfinder",
     "Invitation Only",
     "Free 30-Minute Discovery Call",
-    "Live Crew Pilot",
-    "License Wayfinder Facilitators",
+    "Paid Live Crew Pilot",
+    "License Internal Wayfinders",
     "Where Vā Works",
     "David Kozlowski, LMFT",
-    "CEO",
+    "Chief Executive Officer",
     "Fred Siaosi",
     "Larry Tietjen",
     "Tanya Hallman",
@@ -79,20 +102,17 @@ REQUIRED = [
     "SHS_BOOKING_WEBHOOK_URL",
     "VITE_BOOKING_WEBHOOK_URL",
     "NEXT_PUBLIC_BOOKING_WEBHOOK_URL",
+    "SHS_GA4_MEASUREMENT_ID",
+    "SHS_GOOGLE_ADS_ID",
+    "SHS_ELEVENLABS_AGENT_ID",
+    "discovery_call_cta_click",
+    "booking_form_submit",
+    "ai_agent_loaded",
+    "googletagmanager.com/gtag/js",
+    "unpkg.com/@elevenlabs/convai-widget-embed",
+    "elevenlabs-convai",
     "Plus Jakarta Sans",
     "family=Inter",
-]
-
-ASSETS = [
-    "assets/settled-badge.png",
-    "assets/va-navy-square.svg",
-    "assets/va-navy-square-32.png",
-    "assets/va-navy-square-180.png",
-    "assets/va-navy-circle-512.png",
-    "assets/brand-tokens.css",
-    "assets/brand-tokens.json",
-    "assets/booking-config.js",
-    "assets/site.js",
 ]
 
 
@@ -130,24 +150,77 @@ def main() -> int:
             errors.append(f"{relative} contains Va without the macron")
         if re.search(r"\$\s?\d", text):
             errors.append(f"{relative} contains a dollar amount")
-        if "shi" in lowered and re.search(r"(?<![A-Za-z])SHi(?![A-Za-z])", text):
+        if re.search(r"(?<![A-Za-z])SHi(?![A-Za-z])", text):
             errors.append(f"{relative} contains SHi")
         blob_parts.append(text)
 
     blob = "\n".join(blob_parts)
-    if "ā" not in blob and "&#257;" not in blob and "\\u0101" not in blob:
+    if "ā" not in blob:
         errors.append("Vā macron is missing from the site text")
     for phrase in REQUIRED:
         if phrase not in blob:
             errors.append(f"missing required copy: {phrase}")
-    for asset in ASSETS:
-        if not (ROOT / asset).is_file():
-            errors.append(f"missing asset: {asset}")
 
-    index = (ROOT / "index.html").read_text(encoding="utf-8")
-    for needle in ("rel=\"icon\"", "rel=\"apple-touch-icon\"", "og:image", "charset=\"UTF-8\""):
-        if needle not in index:
-            errors.append(f"index.html missing {needle}")
+    for rel in PAGES:
+        page = (ROOT / rel).read_text(encoding="utf-8")
+        prefix = "" if rel == "index.html" else "../"
+        for needle in (
+            "<title>",
+            'name="description"',
+            'rel="canonical"',
+            'property="og:title"',
+            'property="og:description"',
+            'property="og:url"',
+            'name="twitter:card"',
+            'rel="preconnect"',
+            "display=swap",
+            f'href="{prefix}assets/va-site.css"',
+            f'src="{prefix}assets/va-site.js"',
+            f'src="{prefix}assets/analytics-config.js"',
+            f'src="{prefix}assets/ai-agent-config.js"',
+            'href="#main"',
+            "<header",
+            "<main",
+            "<footer",
+        ):
+            if needle not in page:
+                errors.append(f"{rel} missing {needle}")
+        if f'href="{CANONICAL[rel]}"' not in page:
+            errors.append(f"{rel} canonical is not {CANONICAL[rel]}")
+        if re.search(r'(?:href|src)="/(?!/)', page):
+            errors.append(f"{rel} uses a root-absolute link")
+        for src in re.findall(r'(?:src|href)="([^"]+)"', page):
+            if src.startswith(("http://", "https://", "mailto:", "#", "data:")):
+                continue
+            target = (ROOT / rel).parent / src.split("#")[0].split("?")[0]
+            if src.endswith("/") or src.endswith(".html") or src.startswith("assets/") or src.startswith("../"):
+                if not target.exists() and not (target / "index.html").exists():
+                    errors.append(f"{rel} missing target {src}")
+
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    if '"@type": "Organization"' not in home or '"@type": "WebSite"' not in home:
+        errors.append("home is missing Organization or WebSite structured data")
+
+    book = (ROOT / "book/index.html").read_text(encoding="utf-8")
+    if 'id="discovery-form"' not in book:
+        errors.append("book page is missing the discovery form")
+
+    css = (ROOT / "assets/va-site.css").read_text(encoding="utf-8")
+    for line in css.splitlines():
+        if not re.search(r"(^|[^-])background(-color)?\s*:", line):
+            continue
+        if re.search(r"#091325|var\(--va-navy\)|#111827|#111\b", line):
+            if "swatch-master" in line or ".tier-card.master" in line:
+                continue
+            errors.append(f"dark background in va-site.css: {line.strip()}")
+
+    sitemap = ElementTree.parse(ROOT / "sitemap.xml")
+    locs = [node.text.strip() for node in sitemap.getroot().iter() if node.tag.endswith("loc")]
+    if locs != list(CANONICAL.values()):
+        errors.append(f"sitemap locs differ: {locs}")
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    if "Sitemap: https://socialhealthsystems.com/sitemap.xml" not in robots:
+        errors.append("robots.txt is missing the sitemap URL")
 
     if errors:
         print("\n".join(errors))

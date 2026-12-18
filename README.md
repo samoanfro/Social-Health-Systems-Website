@@ -2,7 +2,16 @@
 
 Launch site for **Vā**, the behavioral layer from Social Health Systems (SHs).
 
-The page is static HTML, CSS, and JavaScript. GitHub Pages publishes the `main` branch to [socialhealthsystems.com](https://socialhealthsystems.com). Review changes on a pull request. Do not merge until that review is finished.
+Eight static pages share `assets/va-site.css` and `assets/va-site.js`. GitHub Pages publishes the `main` branch to [socialhealthsystems.com](https://socialhealthsystems.com). Review changes on a pull request. Do not merge until that review is finished.
+
+- `/` executive home
+- `/what-is-va/`
+- `/foundations/`
+- `/certification/`
+- `/how-we-start/`
+- `/schools-and-healthcare/`
+- `/about/`
+- `/book/`
 
 ## Local preview
 
