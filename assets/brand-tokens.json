@@ -1,0 +1,114 @@
+{
+  "brand": "Vā",
+  "entity": "Social Health Systems (SHs)",
+  "tagline": "Connection creates innovation",
+  "positioning": "We help companies get better at being human together.",
+  "category": "Behavioral layer for corporate change management",
+  "casingRule": "Always write 'Vā' with uppercase V and lowercase ā (U+0101), including in badges, logos, favicons, headings, and all-caps text.",
+  "sourceBadge": {
+    "canvaAccount": "user-Canva--shs",
+    "designId": "DAHdvJ5oYkE",
+    "pageNumber": 55,
+    "topArc": "SOCIAL HEALTH",
+    "bottomArc": "CONNECTION CREATES INNOVATION",
+    "centerCredential": "Vā Certified",
+    "symbol": "Traditional Polynesian / Hawaiian canoe (va'a) with crab-claw sail and outrigger"
+  },
+  "colors": {
+    "primary": {
+      "deepVoyageNavy": "#091325",
+      "sailLeafGreen": "#8AC21E",
+      "hullForestGreen": "#51811E",
+      "vaMint": "#B5F1B6",
+      "pureWhite": "#FFFFFF"
+    },
+    "neutrals": {
+      "navyMid": "#0F2744",
+      "slateInk": "#1E293B",
+      "slateMuted": "#475569",
+      "borderSubtle": "#CBD5E1",
+      "surfaceMist": "#F7F9FB"
+    },
+    "certificationTiers": [
+      {
+        "level": 1,
+        "name": "Crew",
+        "colorName": "White",
+        "ring": "#FFFFFF",
+        "border": "#CBD5E1",
+        "arcText": "#F8FAFC",
+        "coreBg": "#091325",
+        "badgeBg": "#FFFFFF",
+        "badgeInk": "#091325"
+      },
+      {
+        "level": 2,
+        "name": "Voyager",
+        "colorName": "Blue",
+        "ring": "#3B82F6",
+        "border": "#2563EB",
+        "arcText": "#93C5FD",
+        "coreBg": "#091325",
+        "badgeBg": "#1D4ED8",
+        "badgeInk": "#FFFFFF"
+      },
+      {
+        "level": 3,
+        "name": "Navigator",
+        "colorName": "Purple",
+        "ring": "#8B5CF6",
+        "border": "#7C3AED",
+        "arcText": "#C4B5FD",
+        "coreBg": "#091325",
+        "badgeBg": "#6D28D9",
+        "badgeInk": "#FFFFFF"
+      },
+      {
+        "level": 4,
+        "name": "Wayfinder",
+        "colorName": "Brown",
+        "ring": "#B45309",
+        "border": "#92400E",
+        "arcText": "#FCD34D",
+        "coreBg": "#091325",
+        "badgeBg": "#78350F",
+        "badgeInk": "#FFFFFF"
+      },
+      {
+        "level": 5,
+        "name": "Master Wayfinder",
+        "colorName": "Black (Invitation Only)",
+        "ring": "#1E293B",
+        "border": "#090D16",
+        "arcText": "#E2E8F0",
+        "coreBg": "#05080F",
+        "badgeBg": "#090D16",
+        "badgeInk": "#FFFFFF"
+      }
+    ]
+  },
+  "typographyOptions": {
+    "recommended": "optionA",
+    "optionA": {
+      "name": "Modern Executive Sans (Recommended)",
+      "display": "'Plus Jakarta Sans', system-ui, sans-serif",
+      "body": "'Inter', system-ui, sans-serif",
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap",
+      "macronVerified": true
+    },
+    "optionB": {
+      "name": "Warm Editorial Authority",
+      "display": "'Fraunces', Georgia, serif",
+      "body": "'Inter', system-ui, sans-serif",
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap",
+      "macronVerified": true
+    },
+    "optionC": {
+      "name": "Crisp Contemporary Geometric",
+      "display": "'Outfit', system-ui, sans-serif",
+      "body": "'DM Sans', system-ui, sans-serif",
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600;700;800&display=swap",
+      "macronVerified": true
+    }
+  }
+}
