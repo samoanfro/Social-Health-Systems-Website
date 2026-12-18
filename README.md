@@ -1,33 +1,62 @@
-# Social Health Systems — Website
+# Vā by Social Health Systems
 
-The public-facing website for **Social Health Systems (SHs)** — building the infrastructure for human connection.
+Launch site for **Vā**, the behavioral layer from Social Health Systems (SHs).
 
-## Structure
+The page is static HTML, CSS, and JavaScript. GitHub Pages publishes the `main` branch to [socialhealthsystems.com](https://socialhealthsystems.com). Review changes on a pull request. Do not merge until that review is finished.
 
-- `index.html` — Main homepage (18 sections, interactive diagnostic, stickiness layer)
-- `schools.html` — Schools & Districts landing page
-- `enterprise.html` — Enterprise & HR landing page
-- `healthcare.html` — Healthcare landing page
-- `community.html` — Communities & Families landing page
-- `accreditation.html` — SHa Accreditation overview + application
-- `contact.html` — Contact form + booking
-- `article-dei-to-shs.html` — Article: From DEI to SHs
-- `article-360b-problem.html` — Article: The $360B Problem
-- `article-herriman.html` — Article: Herriman Case Study
+## Local preview
 
-## Setup
+```bash
+python3 -m http.server 8765
+```
 
-1. Push to GitHub
-2. Enable GitHub Pages (Settings → Pages → Deploy from branch → main)
-3. Replace `YOUR_FORM_ID` in `contact.html` with your [Formspree](https://formspree.io) endpoint
-4. Update email address in `contact.html`
-5. Add Google Calendar booking link in `contact.html`
+Open `http://127.0.0.1:8765/`.
 
-## Tech
+## Booking webhook
 
-- Static HTML/CSS/JS — no build step, no framework
-- Google Fonts (Inter Tight, Source Serif 4, JetBrains Mono)
-- All assets inline (SVG illustrations, base64 photos)
-- 272KB total site weight
+The discovery-call form posts JSON when a webhook URL is present. No secret is stored in the repo.
 
-© 2011–2026 Social Health Systems
+Set one of these:
+
+- `configured` in `assets/booking-config.js` (this assigns `window.SHS_BOOKING_WEBHOOK_URL`)
+- `window.VITE_BOOKING_WEBHOOK_URL` before the form script loads
+- `window.NEXT_PUBLIC_BOOKING_WEBHOOK_URL` before the form script loads
+- the `shs-booking-webhook` meta tag in `index.html`
+
+Use an `https` URL. The endpoint must allow this site's origin, or the browser will block the response and the form will offer an email fallback to `info@socialhealthsystems.com`.
+
+If no URL is set, the form still validates and shows a confirmation with that email fallback.
+
+```json
+{
+  "source": "va-discovery-call",
+  "name": "",
+  "workEmail": "",
+  "organization": "",
+  "sector": "Corporate | School | Healthcare | Other",
+  "teamSize": "",
+  "preferredDaysTimes": "",
+  "message": "",
+  "submittedAt": "",
+  "page": ""
+}
+```
+
+## Brand
+
+- Headings: Plus Jakarta Sans (600, 700, 800)
+- Body and UI: Inter (400, 500, 600, 700)
+- Write **Vā** with an uppercase V and a lowercase ā (U+0101), including in headings and buttons
+- Tokens: `assets/brand-tokens.css` and `assets/brand-tokens.json`
+- Emblem: `assets/settled-badge.png`
+- Icons: `assets/va-navy-square-32.png`, `assets/va-navy-square-180.png`, `assets/va-navy-circle-512.png`, `assets/va-navy-square.svg`
+
+## Check
+
+```bash
+python3 scripts/check_launch.py
+node --check assets/site.js
+node --check assets/booking-config.js
+```
+
+© 2026 Social Health Systems

@@ -1,0 +1,47 @@
+/* Social Health Systems (SHs) — Vā Brand Design Tokens
+ * Generated from settled Vā Certified badge (Canva DAHdvJ5oYkE, p.55)
+ * Standing Rule: Always write "Vā" with uppercase V and lowercase ā (U+0101).
+ */
+
+:root {
+  /* Core Brand Palette */
+  --va-navy: #091325;
+  --va-navy-mid: #0F2744;
+  --va-sail-green: #8AC21E;
+  --va-hull-green: #51811E;
+  --va-mint: #B5F1B6;
+  --va-white: #FFFFFF;
+
+  /* Neutrals */
+  --va-ink: #1E293B;
+  --va-muted: #475569;
+  --va-border: #CBD5E1;
+  --va-surface: #F7F9FB;
+
+  /* Certification Ladder Tier Colors */
+  --va-tier-crew: #FFFFFF;
+  --va-tier-crew-border: #CBD5E1;
+  --va-tier-voyager: #2563EB;
+  --va-tier-voyager-soft: #93C5FD;
+  --va-tier-navigator: #7C3AED;
+  --va-tier-navigator-soft: #C4B5FD;
+  --va-tier-wayfinder: #92400E;
+  --va-tier-wayfinder-soft: #FCD34D;
+  --va-tier-master: #090D16;
+  --va-tier-master-ring: #B5F1B6;
+
+  /* Typography — Default Option A (Modern Executive Sans) */
+  --va-font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --va-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Alternate Font Options (swap after Fred's final pick) */
+  --va-font-opt-b-display: 'Fraunces', Georgia, serif;
+  --va-font-opt-c-display: 'Outfit', system-ui, sans-serif;
+  --va-font-opt-c-body: 'DM Sans', system-ui, sans-serif;
+
+  /* Radii & Shadows */
+  --va-radius-sm: 6px;
+  --va-radius-md: 12px;
+  --va-radius-lg: 20px;
+  --va-radius-pill: 9999px;
+}
