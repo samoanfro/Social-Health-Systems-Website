@@ -341,7 +341,7 @@ p + p {
 }
 
 .hero-panel {
-  background: var(--va-surface);
+  background: #ffffff;
   border: 1px solid var(--va-border);
   border-radius: 28px;
   padding: 28px 22px 16px;
@@ -422,9 +422,9 @@ p + p {
 
 .centerpiece-top {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: clamp(24px, 4vw, 56px);
-  align-items: end;
+  align-items: start;
 }
 
 .centerpiece h2 {
@@ -437,6 +437,66 @@ p + p {
   font-size: clamp(1.2rem, 2vw, 1.45rem);
   line-height: 1.45;
   color: var(--va-navy);
+}
+
+.definition-follow {
+  margin-top: 16px;
+  max-width: 42rem;
+  color: #091325;
+  font-size: 1.05rem;
+}
+
+.tend-grid,
+.cause-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.tend-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 40px;
+}
+
+.tend-grid article,
+.cause-card {
+  background: #ffffff;
+  border: 1px solid var(--va-border);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.tend-grid article {
+  border-top: 4px solid #8ac21e;
+}
+
+.tend-grid h3,
+.cause-card h3,
+.cause-card p,
+.tend-grid p {
+  color: #091325;
+}
+
+.tend-grid p {
+  margin-top: 8px;
+}
+
+.cause-grid {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 16px;
+}
+
+.cause-card {
+  border-left: 4px solid #8ac21e;
+  padding: 24px 24px 24px 22px;
+}
+
+.cause-card h3 {
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  margin-bottom: 10px;
+}
+
+.cause-card p {
+  font-size: 1.05rem;
 }
 
 .explain-grid,
@@ -498,7 +558,7 @@ p + p {
 }
 
 .band {
-  background: var(--va-surface);
+  background: #ffffff;
 }
 
 .foundation-list {
@@ -603,19 +663,19 @@ p + p {
 .tier-card.wayfinder h3 { color: #8b5a2b; }
 
 .tier-card.master {
-  --tier: #b5f1b6;
-  background: #111827;
-  border-color: #111827;
-  color: #f8fafc;
+  --tier: #111827;
+  background: #ffffff;
+  border-color: var(--va-border);
+  color: #091325;
 }
 
-.tier-card.master h3,
-.tier-card.master .tier-level {
-  color: #ffffff;
+.tier-card.master h3 {
+  color: #111827;
 }
 
+.tier-card.master .tier-level,
 .tier-card.master p {
-  color: #e2e8f0;
+  color: #091325;
 }
 
 .tier-card .invite {
@@ -839,9 +899,10 @@ textarea:focus-visible {
 }
 
 .site-footer {
-  background: var(--va-navy);
-  color: #e2e8f0;
+  background: #ffffff;
+  color: #091325;
   padding: 48px 0 32px;
+  border-top: 1px solid var(--va-border);
 }
 
 .footer-grid {
@@ -854,27 +915,27 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: white;
+  color: #091325;
   text-decoration: none;
   margin-bottom: 12px;
 }
 
 .footer-brand .brand-va,
 .site-footer h2 {
-  color: white;
+  color: #091325;
 }
 
 .footer-brand .brand-by {
-  color: #cbd5e1;
+  color: var(--va-muted);
 }
 
 .site-footer a {
-  color: #e2e8f0;
+  color: #091325;
   text-decoration: none;
 }
 
 .site-footer a:hover {
-  color: var(--va-mint);
+  color: var(--va-hull-green);
 }
 
 .footer-links {
@@ -886,8 +947,8 @@ textarea:focus-visible {
 .footer-meta {
   margin-top: 28px;
   padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  color: #cbd5e1;
+  border-top: 1px solid var(--va-border);
+  color: var(--va-muted);
   font-size: 0.88rem;
 }
 
@@ -957,6 +1018,8 @@ textarea:focus-visible {
 @media (max-width: 720px) {
   .explain-grid,
   .where-grid,
+  .tend-grid,
+  .cause-grid,
   .tiers,
   .steps,
   .people,
