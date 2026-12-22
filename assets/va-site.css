@@ -1215,3 +1215,23 @@ textarea:focus-visible {
     transition: none;
   }
 }
+
+/* New Vā company lockup in header and footer */
+.brand-logo {
+  display: block;
+  height: 52px;
+  width: auto;
+  max-width: min(300px, 64vw);
+}
+
+.footer-brand .brand-logo {
+  height: 64px;
+  max-width: min(320px, 80vw);
+}
+
+@media (max-width: 720px) {
+  .brand-logo {
+    height: 42px;
+    max-width: min(240px, 62vw);
+  }
+}
