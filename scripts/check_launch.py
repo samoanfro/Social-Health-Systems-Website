@@ -59,7 +59,7 @@ REQUIRED = [
     "We help companies get better at being human together.",
     "Book a Free 30-Minute Discovery Call",
     "Book a Free Discovery Call",
-    "What Vā Is",
+    "What Vā is",
     "Five Foundations",
     "Connection Before Concern",
     "Statements Before Questions",

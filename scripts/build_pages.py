@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://socialhealthsystems.com/"
 NAV = [
-    ("what-is-va/", "What Vā Is", "what"),
+    ("what-is-va/", "What Vā is", "what"),
     ("foundations/", "Five Foundations", "foundations"),
     ("certification/", "Certification", "certification"),
     ("how-we-start/", "How We Start", "start"),
@@ -245,7 +245,7 @@ def home(prefix):
       <div class="centerpiece-top">
         <div>
           <p class="kicker">Behavioral layer</p>
-          <h2>What Vā Is</h2>
+          <h2>What Vā is</h2>
         </div>
         <p class="definition">Vā is a Polynesian concept: the living relational space between people. Rather than lines drawn between two people, Vā treats that space as a living thing that must be actively maintained. <a href="{link(prefix, "what-is-va/")}">Read the full account of Vā</a>.</p>
       </div>
@@ -318,7 +318,7 @@ def what(prefix):
     return f"""<main id="main">
   <section class="page-hero"><div class="wrap">
     <p class="kicker">Behavioral layer</p>
-    <h1>What Vā Is</h1>
+    <h1>What Vā is</h1>
     <p class="lede">Vā is a Polynesian concept: the living relational space between people—the space that connects us, holds trust, and determines whether teams move forward together or pull apart.</p>
   </div></section>
   <section class="section">
@@ -491,7 +491,7 @@ def book(prefix):
 
 PAGES = [
     ("", "home", "Vā by Social Health Systems — We help companies get better at being human together.", "Social Health Systems delivers Vā, the behavioral layer that turns organizational change into lasting trust, alignment, and innovation. Connection creates innovation.", home, JSON_LD),
-    ("what-is-va/", "what", "What Vā Is | Vā by Social Health Systems", "Vā is a Polynesian concept: the living relational space between people, maintained through respect, reciprocity, and balance.", what, ""),
+    ("what-is-va/", "what", "What Vā is | Vā by Social Health Systems", "Vā is a Polynesian concept: the living relational space between people, maintained through respect, reciprocity, and balance.", what, ""),
     ("foundations/", "foundations", "The Five Foundations | Vā by Social Health Systems", "Connection Before Concern™, Statements Before Questions™, Permission to Come Aboard™, Social Cardio™, and RESF.", foundations, ""),
     ("certification/", "certification", "Vā Certified | Vā by Social Health Systems", "The Vā Certified voyage: Crew, Voyager, Navigator, Wayfinder, and Master Wayfinder.", certification, ""),
     ("how-we-start/", "start", "How We Start | Vā by Social Health Systems", "Start with a free 30-minute discovery call, then a Live Crew Pilot, Voyager and Navigator, and licensed Wayfinders.", start, ""),
