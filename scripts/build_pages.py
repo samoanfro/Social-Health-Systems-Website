@@ -29,7 +29,7 @@ def chrome(prefix, current):
     links = "\n      ".join(items)
     book = link(prefix, "book/")
     home = link(prefix, "")
-    badge = f"{prefix}assets/va-circle-badge-onecolor.png"
+    badge = f"{prefix}assets/va-canoe-certification-badge.png"
     return f"""<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="header-accent" aria-hidden="true"></div>
@@ -50,7 +50,7 @@ def chrome(prefix, current):
 
 def footer(prefix):
     home = link(prefix, "")
-    badge = f"{prefix}assets/va-circle-badge-onecolor.png"
+    badge = f"{prefix}assets/va-canoe-certification-badge.png"
     links = "\n        ".join(
         f'<a href="{link(prefix, slug)}">{label}</a>' for slug, label, _key in NAV
     )
@@ -215,7 +215,7 @@ def practices():
 
 
 def home(prefix):
-    badge = f"{prefix}assets/va-circle-badge-onecolor.png"
+    badge = f"{prefix}assets/va-canoe-certification-badge.png"
     return f"""<main id="main">
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
@@ -384,7 +384,7 @@ def foundations(prefix):
 
 
 def certification(prefix):
-    badge = f"{prefix}assets/va-circle-badge-onecolor.png"
+    badge = f"{prefix}assets/va-canoe-certification-badge.png"
     return f"""<main id="main">
   <section class="page-hero"><div class="wrap cert-head">
     <img class="cert-badge" src="{badge}" width="800" height="800" alt="Vā Certified emblem.">
