@@ -29,17 +29,13 @@ def chrome(prefix, current):
     links = "\n      ".join(items)
     book = link(prefix, "book/")
     home = link(prefix, "")
-    badge = f"{prefix}assets/settled-badge.png"
+    badge = f"{prefix}assets/va-circle-badge-onecolor.png"
     return f"""<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="header-accent" aria-hidden="true"></div>
   <div class="header-inner wrap">
     <a class="brand" href="{home}">
-      <img class="brand-badge" src="{badge}" width="800" height="800" alt="">
-      <span class="brand-text">
-        <span class="brand-va">Vā</span>
-        <span class="brand-by">by Social Health Systems</span>
-      </span>
+      <img class="brand-logo" src="{prefix}assets/shs-va-logo-lockup.png" width="1142" height="339" alt="Vā by Social Health Systems">
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
       <span></span><span></span><span></span>
@@ -54,7 +50,7 @@ def chrome(prefix, current):
 
 def footer(prefix):
     home = link(prefix, "")
-    badge = f"{prefix}assets/settled-badge.png"
+    badge = f"{prefix}assets/va-circle-badge-onecolor.png"
     links = "\n        ".join(
         f'<a href="{link(prefix, slug)}">{label}</a>' for slug, label, _key in NAV
     )
@@ -63,11 +59,7 @@ def footer(prefix):
     <div class="footer-grid">
       <div>
         <a class="footer-brand" href="{home}">
-          <img class="brand-badge" src="{badge}" width="800" height="800" alt="" loading="lazy">
-          <span class="brand-text">
-            <span class="brand-va">Vā</span>
-            <span class="brand-by">by Social Health Systems</span>
-          </span>
+          <img class="brand-logo" src="{prefix}assets/shs-va-logo-lockup.png" width="1142" height="339" alt="Vā by Social Health Systems" loading="lazy">
         </a>
         <p>Connection creates innovation.</p>
         <p><a href="mailto:info@socialhealthsystems.com">info@socialhealthsystems.com</a></p>
@@ -101,8 +93,9 @@ def head(prefix, title, description, canonical, json_ld=""):
 <meta name="color-scheme" content="light">
 <meta name="robots" content="index, follow">
 <meta name="apple-mobile-web-app-title" content="Vā">
-<link rel="icon" href="{prefix}assets/va-navy-square-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="{prefix}assets/va-navy-square-180.png" sizes="180x180">
+<link rel="icon" href="{prefix}assets/va-favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="{prefix}favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="{prefix}assets/va-apple-touch-180.png" sizes="180x180">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vā by Social Health Systems">
@@ -110,15 +103,15 @@ def head(prefix, title, description, canonical, json_ld=""):
 <meta property="og:url" content="{canonical}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
-<meta property="og:image" content="https://socialhealthsystems.com/assets/va-navy-circle-512.png">
+<meta property="og:image" content="https://socialhealthsystems.com/assets/shs-va-og-image.png">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vā by Social Health Systems">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{description}">
-<meta name="twitter:image" content="https://socialhealthsystems.com/assets/va-navy-circle-512.png">
+<meta name="twitter:image" content="https://socialhealthsystems.com/assets/shs-va-og-image.png">
 <meta name="twitter:image:alt" content="Vā by Social Health Systems">
 <meta name="shs-booking-webhook" content="">
 {json_ld}<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -139,8 +132,8 @@ JSON_LD = """<script type="application/ld+json">
       "name": "Social Health Systems",
       "alternateName": "SHs",
       "url": "https://socialhealthsystems.com/",
-      "logo": "https://socialhealthsystems.com/assets/va-navy-circle-512.png",
-      "image": "https://socialhealthsystems.com/assets/settled-badge.png",
+      "logo": "https://socialhealthsystems.com/assets/shs-va-logo-lockup.png",
+      "image": "https://socialhealthsystems.com/assets/va-circle-badge-onecolor.png",
       "email": "info@socialhealthsystems.com",
       "description": "Social Health Systems is an IP company delivering Vā, the behavioral layer that turns organizational change into lasting trust, alignment, and innovation.",
       "brand": { "@type": "Brand", "name": "Vā", "slogan": "Connection creates innovation" }
@@ -222,7 +215,7 @@ def practices():
 
 
 def home(prefix):
-    badge = f"{prefix}assets/settled-badge.png"
+    badge = f"{prefix}assets/va-circle-badge-onecolor.png"
     return f"""<main id="main">
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
@@ -236,7 +229,7 @@ def home(prefix):
         </div>
       </div>
       <aside class="hero-panel" aria-label="Vā Certified voyage preview">
-        <img class="hero-badge" src="{badge}" width="800" height="800" alt="Vā Certified emblem: a Polynesian outrigger canoe." fetchpriority="high">
+        <img class="hero-badge" src="{badge}" width="800" height="800" alt="Vā Certified emblem." fetchpriority="high">
         <ol class="tier-preview">
           <li><span class="swatch swatch-crew" aria-hidden="true"></span><span><strong>Crew</strong><span class="tier-role">Frontline &amp; team baseline</span></span></li>
           <li><span class="swatch swatch-voyager" aria-hidden="true"></span><span><strong>Voyager</strong><span class="tier-role">Applied team practice &amp; peer leadership</span></span></li>
@@ -391,7 +384,7 @@ def foundations(prefix):
 
 
 def certification(prefix):
-    badge = f"{prefix}assets/settled-badge.png"
+    badge = f"{prefix}assets/va-circle-badge-onecolor.png"
     return f"""<main id="main">
   <section class="page-hero"><div class="wrap cert-head">
     <img class="cert-badge" src="{badge}" width="800" height="800" alt="Vā Certified emblem.">
