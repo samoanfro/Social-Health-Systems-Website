@@ -58,7 +58,8 @@ If no URL is set, the form still validates and shows a confirmation with that em
 - Write **Vā** with an uppercase V and a lowercase ā (U+0101), including in headings and buttons
 - Tokens: `assets/brand-tokens.css` and `assets/brand-tokens.json`
 - Company logo (header and footer): `assets/shs-va-logo-lockup.png`
-- Circular Vā badge (hero, certification page, tier cards, help widget): `assets/va-circle-badge-onecolor.png`, one-color navy Vā on white
+- Certification badge (hero, certification page, tier cards): `assets/va-canoe-certification-badge.png`, canoe badge with the new Vā in white letters and a green swoosh
+- Circular Vā symbol (not the certification badge): `assets/va-circle-badge-onecolor.png`
 - Icons (white background): `assets/va-favicon-32.png`, `assets/va-apple-touch-180.png`, `favicon.ico`; link preview: `assets/shs-va-og-image.png`
 
 ## Check
