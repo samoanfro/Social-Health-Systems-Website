@@ -1,6 +1,7 @@
 /* Shared polish for Social Health Systems.
    Brand green stays #65A30D for fills and the logo.
-   Small text uses a darker lime so it clears WCAG AA on white. */
+   Small text uses a darker lime so it clears WCAG AA on white.
+   Header lockup is the Minimal Voyaging Canoe. Footer uses the white brand palette. */
 
 :root {
   --green-text: #3f6212;
@@ -119,18 +120,31 @@ table th {
 
 .btn-primary:hover { background: var(--green-text); color: #ffffff; }
 
-/* Dark surfaces: slate "gold" token is too dim on ink */
-.footer-quote-text em,
-.footer-quote-mark,
+/* Dark CTA band keeps light italic emphasis; footer is now white */
 .cta-band h2 em {
   color: #e2e8f0;
 }
 
-.footer-brand-text { color: rgba(255, 255, 255, 0.86); }
-.footer-col a { color: rgba(255, 255, 255, 0.88); }
-.footer-col a:hover { color: #ffffff; }
+.footer {
+  background: #FFFFFF;
+  color: #091325;
+  border-top: 1px solid #E2E8F0;
+}
+.footer-quote-band {
+  background: #FFFFFF;
+  border-bottom-color: #E2E8F0;
+}
+.footer-quote-mark,
+.footer-quote-text em { color: #51811E; }
+.footer-quote-text { color: #091325; }
+.footer-brand-text { color: #475569; }
+.footer-col h4 { color: #51811E; }
+.footer-col a { color: #1E293B; }
+.footer-col a:hover { color: #51811E; }
 .footer-quote-cite,
-.footer-tagline { color: rgba(255, 255, 255, 0.74); }
+.footer-tagline { color: #475569; }
+.footer a { color: #51811E; }
+.footer a:hover { color: #091325; }
 
 .principle p,
 .tier-subtitle,
@@ -165,8 +179,14 @@ table th {
   background: #0f172a;
 }
 
-.footer-social-link,
-.footer-top { color: rgba(255, 255, 255, 0.88); }
+.footer-social-link { color: #475569; }
+.footer-social-link:hover { color: #51811E; border-color: #8AC21E; }
+.footer-top { color: #51811E; }
+.footer-bottom {
+  background: #FFFFFF;
+  border-top-color: #E2E8F0;
+}
+.footer-bottom-inner { color: #475569; }
 
 /* Homepage menu */
 .nav-toggle {
@@ -457,6 +477,7 @@ table th {
   flex-wrap: wrap;
   gap: 8px 20px;
 }
+.page-nav-inner .brand { margin-right: auto; }
 @media (max-width: 720px) {
   .nav:has(.nav-end) {
     flex-wrap: wrap;
@@ -472,4 +493,28 @@ a.nav-va img { display: block; height: 20px; width: auto; }
 @media (max-width: 1180px) {
   #nav .nav-links a.nav-va { padding-top: 10px; padding-bottom: 10px; }
   #nav .nav-links a.nav-va img { height: 23px; }
+}
+
+/* Minimal Voyaging Canoe lockup on SHs headers and homepage footer */
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+.brand-logo {
+  display: block;
+  height: 48px;
+  width: auto;
+  max-width: min(260px, 58vw);
+}
+.footer .brand-logo,
+.footer-brand-logo {
+  height: 64px;
+  max-width: min(320px, 80vw);
+}
+#nav .brand-logo { height: 52px; }
+@media (max-width: 640px) {
+  .brand-logo,
+  #nav .brand-logo { height: 40px; max-width: min(210px, 62vw); }
+  .footer .brand-logo,
+  .footer-brand-logo { height: 52px; }
 }
